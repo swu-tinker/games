@@ -9,7 +9,6 @@ The host reads a prompt and taps "Start the clock." The room shouts answers, the
 - **The rocket climbing the sky (the part you were most excited about):** The rocket rises with every point. The sky gets darker as it climbs, from sunny blue at the town to dark space at the Moon.
 - **One computer, whole room is one team:** One shared score. The host types every answer.
 - **One answer per prompt, like Krillion:** The first answer the game knows locks in the prompt.
-- **Captain picks the answer:** The start screen explains that the captain picks one answer.
 - **5 rounds of 7 prompts, 30 seconds each:** The host picks Round 1 to 5 on the round screen. Each round always has the same 7 prompts, mixed across subjects, with easier ones first. Played rounds are marked.
 - **Common 10, good 25, rare 50:** The game shows the group and the points after each answer.
 - **The game checks every answer:** All 35 prompts have full answer lists built in. It forgives small typos, plurals, and words like "river" or "the."
