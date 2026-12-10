@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Rare Answer Rocket</title>
+<!-- This line keeps search engines from listing the game. -->
+<meta name="robots" content="noindex">
+<!-- This line loads the password screen shared by every game. -->
+<script src="../../gate.js"></script>
+
+<!-- ======================= CSS ======================= -->
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #10162a; color: #f4f6fb;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    overflow: hidden;
+  }
+  #app { height: 100dvh; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }
+  .screen { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .hidden { display: none !important; }
+  .back { color: #b9c3dd; text-decoration: none; font-size: 15px; padding: 12px 14px; display: inline-block; }
+  button { font: inherit; cursor: pointer; border: none; border-radius: 12px; min-height: 48px; padding: 0 18px; }
+  .big { background: #ffcf4a; color: #2a1d00; font-size: clamp(18px, 3vw, 26px); font-weight: 700; min-height: 60px; width: 100%; }
+  .quiet { background: #2b3558; color: #f4f6fb; }
+
+  /* Start and end screens */
+  .center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 22px 28px; gap: 14px; overflow-y: auto; }
+  h1 { font-size: clamp(30px, 6vw, 52px); margin: 0; text-align: center; }
+  .howto { font-size: clamp(17px, 2.6vw, 22px); line-height: 1.45; color: #d6dcef; margin: 0; }
+  .howto li { margin-bottom: 6px; }
+  .points-key { font-size: clamp(16px, 2.4vw, 20px); text-align: center; color: #d6dcef; margin: 0; }
+
+  /* Top bar */
+  .hud { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: clamp(15px, 2.4vw, 20px); }
+  .hud .grow { flex: 1; }
+  #timer { font-size: clamp(22px, 4vw, 34px); font-weight: 700; min-width: 64px; text-align: center; }
+  #timer.low { color: #ff8a8a; }
+  #pauseBtn { background: #2b3558; color: #fff; min-width: 48px; }
+
+  /* The sky where the rocket climbs */
+  #sky { position: relative; flex: 1; min-height: 160px; margin: 0 12px; border-radius: 14px; overflow: hidden; transition: background-color 1s; }
+  .mark { position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(255,255,255,0.45); }
+  .mark span { position: absolute; right: 8px; top: -11px; font-size: clamp(12px, 2vw, 16px); background: rgba(0,0,0,0.45); color: #fff; padding: 1px 8px; border-radius: 8px; white-space: nowrap; }
+  .mark.reached { border-top-style: solid; border-top-color: #ffcf4a; }
+  #ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10%; background: #f2f4f8; color: #33405f; font-size: clamp(12px, 2vw, 16px); display: flex; align-items: center; padding-left: 10px; font-weight: 600; }
+  #rocket { position: absolute; left: 22%; font-size: clamp(34px, 7vw, 60px); line-height: 1; transform: translate(-50%, 0) rotate(-45deg); transition: bottom 1.2s cubic-bezier(.2,.9,.3,1.1); }
+
+  /* Bottom panel with the prompt and answer box */
+  #panel { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+  #subject { font-size: clamp(13px, 2vw, 16px); color: #9fb0d8; text-transform: uppercase; letter-spacing: 1px; }
+  #promptText { font-size: clamp(24px, 5vw, 44px); margin: 0; line-height: 1.15; }
+  #captain { margin: 0; color: #ffcf4a; font-size: clamp(15px, 2.4vw, 20px); }
+  #answerForm { display: flex; gap: 8px; }
+  #answerInput { flex: 1; min-width: 0; font-size: clamp(18px, 3vw, 26px); padding: 10px 12px; border-radius: 12px; border: 2px solid #44507a; background: #0b1020; color: #fff; min-height: 54px; }
+  #lockBtn { background: #5fd38d; color: #08311a; font-weight: 700; font-size: clamp(16px, 2.6vw, 22px); }
+  #feedback { min-height: 1.4em; font-size: clamp(18px, 3.2vw, 28px); font-weight: 700; }
+  #feedback.common { color: #dfe6f5; }
+  #feedback.good { color: #7fd0ff; }
+  #feedback.rare { color: #ffcf4a; }
+  #feedback.miss { color: #ffb0b0; font-weight: 600; }
+  #feedbackSub { font-size: clamp(14px, 2.2vw, 18px); color: #b9c3dd; margin: -4px 0 0; min-height: 1em; }
+  #couldHave { font-size: clamp(15px, 2.4vw, 20px); color: #d6dcef; margin: 0; }
+
+  /* Pause cover */
+  #pauseCover { position: absolute; inset: 0; background: rgba(8,12,24,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-size: 32px; font-weight: 700; z-index: 5; }
+  #pauseCover button { width: 220px; }
+
+  /* End screen list */
+  #endList { margin: 0; padding-left: 22px; font-size: clamp(15px, 2.4vw, 19px); line-height: 1.45; }
+  #endList li { margin-bottom: 6px; }
+  .tag { font-weight: 700; }
+  .tag.rare { color: #ffcf4a; } .tag.good { color: #7fd0ff; } .tag.common { color: #dfe6f5; } .tag.none { color: #ffb0b0; }
+  #endScore { font-size: clamp(26px, 5vw, 40px); text-align: center; margin: 0; font-weight: 700; }
+  #endHeight { font-size: clamp(18px, 3vw, 24px); text-align: center; margin: 0; color: #ffcf4a; }
+  h3 { margin: 6px 0 0; font-size: clamp(17px, 2.6vw, 21px); }
+  #missedList { margin: 0; padding-left: 22px; font-size: clamp(14px, 2.2vw, 18px); color: #d6dcef; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<!-- ======================= HTML ======================= -->
+<div id="app">
+
+  <!-- Start screen -->
+  <section id="startScreen" class="screen">
+    <a class="back" href="../../">← All games</a>
+    <div class="center">
+      <h1>🚀 Rare Answer Rocket</h1>
+      <ol class="howto">
+        <li>The room shouts answers. The captain picks <b>one</b>, and the host types it.</li>
+        <li>Common answers nudge the rocket up. Rare answers blast it high.</li>
+        <li>7 prompts, 30 seconds each. Get all rare answers to reach the Moon!</li>
+      </ol>
+      <p class="points-key">Common = 10 · Good = 25 · Rare = 50</p>
+      <button id="startBtn" class="big">Start</button>
+    </div>
+  </section>
+
+  <!-- Play screen -->
+  <section id="playScreen" class="screen hidden" style="position:relative">
+    <div class="hud">
+      <div>Prompt <b id="promptNum">1</b>/<span id="promptTotal">7</span></div>
+      <div class="grow"></div>
+      <div id="timer" aria-label="Seconds left">30</div>
+      <div class="grow"></div>
+      <div>Score <b id="score">0</b></div>
+      <button id="pauseBtn" aria-label="Pause">⏸</button>
+    </div>
+
+    <div id="sky">
+      <div id="ground">Snowy town</div>
+      <div id="rocket" aria-hidden="true">🚀</div>
+    </div>
+
+    <div id="panel">
+      <div id="subject"></div>
+      <h2 id="promptText"></h2>
+      <p id="captain">Captain, make the call!</p>
+      <button id="clockBtn" class="big">Start the clock</button>
+      <form id="answerForm" class="hidden" autocomplete="off">
+        <input id="answerInput" type="text" placeholder="Type the answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <button id="lockBtn" type="submit">Lock it in</button>
+      </form>
+      <div id="feedback"></div>
+      <p id="feedbackSub"></p>
+      <p id="couldHave"></p>
+      <button id="nextBtn" class="big hidden">Next prompt</button>
+    </div>
+
+    <div id="pauseCover" class="hidden">
+      Paused
+      <button id="resumeBtn" class="big">Resume</button>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="endScreen" class="screen hidden">
+    <a class="back" href="../../">← All games</a>
+    <div class="center" style="justify-content:flex-start">
+      <h1>Round over!</h1>
+      <p id="endScore"></p>
+      <p id="endHeight"></p>
+      <ol id="endList"></ol>
+      <div id="missedBox">
+        <h3>Prompts with no answer</h3>
+        <ul id="missedList"></ul>
+      </div>
+      <button id="againBtn" class="big">Play again</button>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= JAVASCRIPT ======================= -->
+<script>
+// =====================================================================
+// 1. GAME_SPEC: every rule, number, and prompt lives here.
+// =====================================================================
+// How the answer lists work:
+//   - Answers are split by ";".
+//   - Other ways to say the same answer are split by "|".
+//     The first name is the one the game shows.
+//   - "drop" lists filler words the game ignores, like "river" in
+//     "Nile River".
+//   - "nice" answers are close calls. They show a message and give
+//     no points. The room can try again.
+const GAME_SPEC = {
+  title: "Rare Answer Rocket",
+  promptsPerRound: 7,
+  secondsPerPrompt: 30,
+  points: { common: 10, good: 25, rare: 50 },
+  tierWords: { common: "COMMON", good: "GOOD", rare: "RARE!" },
+  moonPoints: 350,          // A perfect round: 7 rare answers
+  couldHaveCount: 3,        // Rare answers shown after each prompt
+  milestones: [
+    { points: 50,  label: "The clouds" },
+    { points: 100, label: "Top of Mount Everest" },
+    { points: 150, label: "Where jets fly" },
+    { points: 200, label: "Where space begins" },
+    { points: 275, label: "The Space Station" },
+    { points: 350, label: "The Moon 🌕" }
+  ],
+  groundLabel: "Snowy town",
+  // Sky colors from the ground (sunny) to the Moon (dark space)
+  skyColors: ["#85B7EB", "#378ADD", "#185FA5", "#0C447C", "#042C53", "#26215C", "#0b0b14"],
+  messages: {
+    notOnList: "Hmm, not on our list!",
+    tryAgain: "Try another answer before time runs out.",
+    timeUp: "Time's up! No points this time.",
+    empty: "Type an answer first.",
+    readAs: "We read that as",
+    perfect: "PERFECT ROUND! You reached the Moon! 🌕"
+  },
+
+  prompts: [
+    // ---------------- SCIENCE ----------------
+    { subject: "Science", text: "Name a chemical element",
+      common: "Hydrogen;Oxygen;Carbon;Gold;Silver;Iron",
+      good: "Helium;Nitrogen;Copper;Aluminum|aluminium;Sodium;Calcium;Lead;Neon;Chlorine;Uranium;Zinc;Mercury;Potassium;Platinum;Tin;Sulfur|sulphur;Lithium;Magnesium;Nickel;Silicon;Plutonium",
+      rare: "Beryllium;Boron;Fluorine;Phosphorus;Argon;Scandium;Titanium;Vanadium;Chromium;Manganese;Cobalt;Gallium;Germanium;Arsenic;Selenium;Bromine;Krypton;Rubidium;Strontium;Yttrium;Zirconium;Niobium;Molybdenum;Technetium;Ruthenium;Rhodium;Palladium;Cadmium;Indium;Antimony;Tellurium;Iodine;Xenon;Cesium|caesium;Barium;Lanthanum;Cerium;Praseodymium;Neodymium;Promethium;Samarium;Europium;Gadolinium;Terbium;Dysprosium;Holmium;Erbium;Thulium;Ytterbium;Lutetium;Hafnium;Tantalum;Tungsten;Rhenium;Osmium;Iridium;Thallium;Bismuth;Polonium;Astatine;Radon;Francium;Radium;Actinium;Thorium;Protactinium;Neptunium;Americium;Curium;Berkelium;Californium;Einsteinium;Fermium;Mendelevium;Nobelium;Lawrencium;Rutherfordium;Dubnium;Seaborgium;Bohrium;Hassium;Meitnerium;Darmstadtium;Roentgenium;Copernicium;Nihonium;Flerovium;Moscovium;Livermorium;Tennessine;Oganesson",
+      nice: [
+        { a: "water|air|salt|sugar", m: "Nice try! That's made of elements, but it isn't one." },
+        { a: "steel|bronze|brass|pewter", m: "Nice try! That's a mix of metals, not one element." }
+      ] },
+
+    { subject: "Science", text: "Name a type of rock", drop: "rock|rocks|stone",
+      common: "Granite;Marble;Igneous;Sedimentary;Metamorphic",
+      good: "Limestone;Sandstone;Obsidian;Slate;Coal;Pumice;Lava rock|lava",
+      rare: "Basalt;Gneiss;Schist;Shale;Quartzite;Conglomerate;Breccia;Chalk;Flint;Chert;Scoria;Gabbro;Diorite;Andesite;Rhyolite;Tuff;Soapstone;Dolomite|dolostone;Travertine;Siltstone;Mudstone;Claystone;Phyllite;Serpentinite;Peridotite;Porphyry;Coquina;Rock salt|salt|halite;Hornfels;Anthracite;Tufa;Granodiorite;Marl;Greywacke|graywacke;Migmatite;Eclogite;Amphibolite;Pegmatite;Arkose;Oolite;Lignite;Komatiite",
+      nice: [
+        { a: "diamond|ruby|emerald|sapphire|quartz|amethyst|crystal|gold|topaz|opal", m: "Nice try! That's a mineral or gem. Rocks are made of minerals." },
+        { a: "boulder|pebble|pet rock|gravel|sand", m: "Nice try! That's a size of rock, not a type." }
+      ] },
+
+    { subject: "Science", text: "Name a type of cloud", drop: "cloud|clouds",
+      common: "Cumulus",
+      good: "Cirrus;Stratus;Nimbus",
+      rare: "Cumulonimbus|thunderhead;Nimbostratus;Altostratus;Altocumulus;Cirrostratus;Cirrocumulus;Stratocumulus;Lenticular;Mammatus;Fog;Contrail;Noctilucent;Shelf;Wall;Funnel;Pileus;Asperitas;Kelvin-Helmholtz|kelvin helmholtz;Arcus;Pyrocumulus;Cumulus congestus|congestus",
+      nice: [
+        { a: "rain|storm|thunder|fluffy|rainy|gray|grey|white|dark|puffy", m: "Nice try! Use its science name, like cumulus." }
+      ] },
+
+    { subject: "Science", text: "Name a part of a plant",
+      common: "Root|roots;Stem;Leaf|leaves;Flower",
+      good: "Seed;Petal;Pollen;Fruit;Thorn;Bud;Branch;Bark;Trunk",
+      rare: "Stamen;Pistil;Xylem;Phloem;Sepal;Anther;Filament;Stigma;Style;Ovary;Ovule;Chloroplast;Stomata|stoma;Cuticle;Node;Petiole;Root hair;Taproot;Rhizome;Tuber;Bulb;Cotyledon;Tendril;Receptacle;Carpel;Bract;Blade;Vein;Midrib;Cambium;Shoot;Needle;Pine cone|cone;Nectary;Spine",
+      nice: [] },
+
+    { subject: "Science", text: "Name a part of a cell",
+      common: "Nucleus",
+      good: "Cell membrane|membrane|plasma membrane;Cytoplasm;Mitochondria|mitochondrion|powerhouse of the cell;Cell wall;Chloroplast",
+      rare: "Ribosome;Vacuole;Golgi body|golgi apparatus|golgi;Endoplasmic reticulum|er|rough er|smooth er;Lysosome;Nucleolus;Centriole;Cytoskeleton;Vesicle;DNA;Chromosome;Nuclear membrane|nuclear envelope;Peroxisome;Centrosome;Flagellum|flagella;Cilia|cilium;Chromatin;Plastid;Microtubule",
+      nice: [] },
+
+    { subject: "Science", text: "Name an organ in the body",
+      common: "Heart;Brain;Lungs|lung;Stomach",
+      good: "Skin;Liver;Kidneys|kidney;Intestines|intestine|small intestine|large intestine|gut|colon;Bladder;Eyes|eye;Ears|ear;Tongue",
+      rare: "Spleen;Pancreas;Gallbladder|gall bladder;Appendix;Esophagus|oesophagus;Thyroid;Larynx|voice box;Trachea|windpipe;Uterus;Ovaries|ovary;Thymus;Adrenal gland|adrenal;Diaphragm;Pituitary gland|pituitary;Tonsils|tonsil;Spinal cord;Pharynx;Hypothalamus;Lymph nodes|lymph node",
+      nice: [] },
+
+    { subject: "Science", text: "Name a bone in the body", drop: "bone|bones",
+      common: "Skull|cranium;Rib|ribs|rib cage;Spine|backbone|spinal column|vertebrae|vertebra",
+      good: "Femur|thigh;Jawbone|jaw|mandible;Collarbone|clavicle|collar;Pelvis|hip;Kneecap|patella|knee cap",
+      rare: "Tibia|shin|shinbone;Fibula;Humerus|funny;Radius;Ulna;Sternum|breastbone|breast;Scapula|shoulder blade;Carpals|carpal|wrist;Metacarpals|metacarpal;Phalanges|phalanx|finger|toe;Tarsals|tarsal;Metatarsals|metatarsal;Coccyx|tailbone|tail;Sacrum;Hyoid;Stapes|stirrup;Incus|anvil;Malleus|hammer;Maxilla;Zygomatic|cheekbone|cheek;Nasal;Calcaneus|heel;Talus;Ilium;Ischium;Pubis;Atlas;Axis;Frontal;Parietal;Occipital;Temporal;Sphenoid;Ethmoid;Lacrimal;Vomer",
+      nice: [] },
+
+    { subject: "Science", text: "Name a dinosaur",
+      common: "T. rex|t rex|trex|tyrannosaurus|tyrannosaurus rex;Triceratops",
+      good: "Stegosaurus;Velociraptor|raptor;Brachiosaurus;Spinosaurus",
+      rare: "Ankylosaurus;Diplodocus;Iguanodon;Apatosaurus;Brontosaurus;Allosaurus;Parasaurolophus;Pachycephalosaurus;Dilophosaurus;Carnotaurus;Gallimimus;Giganotosaurus;Argentinosaurus;Compsognathus;Deinonychus;Oviraptor;Protoceratops;Therizinosaurus;Utahraptor;Baryonyx;Maiasaura;Edmontosaurus;Corythosaurus;Styracosaurus;Microraptor;Archaeopteryx;Coelophysis;Herrerasaurus;Eoraptor;Plateosaurus;Camarasaurus;Mamenchisaurus;Ceratosaurus;Megalosaurus;Albertosaurus;Gorgosaurus;Troodon;Hadrosaurus;Lambeosaurus;Ouranosaurus;Sauropelta;Nodosaurus;Kentrosaurus;Amargasaurus;Dreadnoughtus;Patagotitan;Suchomimus;Irritator;Majungasaurus;Acrocanthosaurus;Carcharodontosaurus;Tarbosaurus;Yutyrannus;Dracorex;Stygimoloch;Psittacosaurus;Pentaceratops;Chasmosaurus;Centrosaurus;Einiosaurus;Pachyrhinosaurus;Saltasaurus;Supersaurus;Sauroposeidon;Seismosaurus;Ornithomimus;Struthiomimus;Minmi;Leaellynasaura;Muttaburrasaurus;Cryolophosaurus;Sinosauropteryx;Dakotaraptor;Austroraptor;Nigersaurus;Mapusaurus;Torosaurus;Scelidosaurus;Heterodontosaurus;Gigantoraptor;Deinocheirus;Edmontonia;Euoplocephalus;Polacanthus;Shunosaurus;Europasaurus;Nothronychus;Alamosaurus;Titanosaurus;Hypsilophodon;Thescelosaurus;Tenontosaurus;Camptosaurus;Dryosaurus",
+      nice: [
+        { a: "pterodactyl|pteranodon|pterosaur|quetzalcoatlus", m: "Nice try! It's a flying reptile, not a dinosaur." },
+        { a: "plesiosaur|mosasaur|ichthyosaur|elasmosaurus|liopleurodon", m: "Nice try! It's a sea reptile, not a dinosaur." },
+        { a: "dimetrodon", m: "Nice try! It lived before the dinosaurs." },
+        { a: "woolly mammoth|mammoth|mastodon|saber tooth tiger|sabertooth|smilodon", m: "Nice try! That's an Ice Age mammal. It lived much later." }
+      ] },
+
+    { subject: "Science", text: "Name a famous scientist", people: true,
+      common: "Albert Einstein|einstein;Isaac Newton|newton",
+      good: "Thomas Edison|edison;Galileo|galileo galilei;Marie Curie|curie|madame curie;Charles Darwin|darwin",
+      rare: "Nikola Tesla|tesla;Rosalind Franklin;Gregor Mendel|mendel;Louis Pasteur|pasteur;Stephen Hawking|hawking;Nicolaus Copernicus|copernicus;Johannes Kepler|kepler;Jane Goodall|goodall;Carl Sagan|sagan;Neil deGrasse Tyson|neil degrasse tyson|tyson;Ada Lovelace|lovelace;Alan Turing|turing;George Washington Carver|carver;Benjamin Franklin|ben franklin;Archimedes;Aristotle;Pythagoras;Euclid;Michael Faraday|faraday;James Clerk Maxwell|maxwell;Niels Bohr|bohr;Dmitri Mendeleev|mendeleev;Antoine Lavoisier|lavoisier;Robert Hooke|hooke;Alexander Fleming|fleming;Edward Jenner|jenner;Rachel Carson;Katherine Johnson;Mae Jemison|jemison;Sally Ride;Grace Hopper|hopper;Edwin Hubble|hubble;Enrico Fermi|fermi;Richard Feynman|feynman;Max Planck|planck;Erwin Schrodinger|schrodinger;Werner Heisenberg|heisenberg;Robert Oppenheimer|oppenheimer|j robert oppenheimer;Alexander Graham Bell|graham bell|bell;Leonardo da Vinci|da vinci|leonardo;Hippocrates;Carl Linnaeus|linnaeus;Lise Meitner|meitner;Barbara McClintock|mcclintock;Vera Rubin;Chien-Shiung Wu;James Watson;Francis Crick|crick;Alfred Wegener|wegener;Ernest Rutherford|rutherford;John Dalton|dalton;Robert Boyle|boyle;Blaise Pascal|pascal;Tycho Brahe|brahe;Wright Brothers|orville wright|wilbur wright|wright;Bill Nye",
+      nice: [] },
+
+    { subject: "Science", text: "Name a constellation",
+      common: "Big Dipper;Orion",
+      good: "Little Dipper;Ursa Major|great bear;Ursa Minor|little bear;Leo;Scorpius|scorpio",
+      rare: "Andromeda;Antlia;Apus;Aquarius;Aquila;Ara;Aries;Auriga;Bootes;Caelum;Camelopardalis;Cancer;Canes Venatici;Canis Major;Canis Minor;Capricornus|capricorn;Carina;Cassiopeia;Centaurus;Cepheus;Cetus;Chamaeleon;Circinus;Columba;Coma Berenices;Corona Australis;Corona Borealis;Corvus;Crater;Crux|southern cross;Cygnus|northern cross;Delphinus;Dorado;Draco;Equuleus;Eridanus;Fornax;Gemini;Grus;Hercules;Horologium;Hydra;Hydrus;Indus;Lacerta;Leo Minor;Lepus;Libra;Lupus;Lynx;Lyra;Mensa;Microscopium;Monoceros;Musca;Norma;Octans;Ophiuchus;Pavo;Pegasus;Perseus;Phoenix;Pictor;Pisces;Piscis Austrinus;Puppis;Pyxis;Reticulum;Sagitta;Sagittarius;Sculptor;Scutum;Serpens;Sextans;Taurus;Telescopium;Triangulum;Triangulum Australe;Tucana;Vela;Virgo;Volans;Vulpecula;Orion's Belt|orions belt;Summer Triangle;Pleiades|seven sisters;Teapot",
+      nice: [
+        { a: "north star|polaris|sirius|betelgeuse|vega|rigel|sun", m: "Nice try! That's a star, not a constellation." },
+        { a: "milky way|andromeda galaxy", m: "Nice try! That's a galaxy, not a constellation." }
+      ] },
+
+    { subject: "Science", text: "Name a type of energy", drop: "energy|power",
+      common: "Solar|sun|sunlight;Wind;Electricity|electric|electrical",
+      good: "Heat|thermal;Light;Sound;Nuclear;Water|hydro|hydroelectric|hydropower;Coal;Natural gas|gas;Oil|petroleum|gasoline",
+      rare: "Kinetic;Potential;Chemical;Geothermal;Tidal|tide|tides;Wave|waves;Biomass|wood;Mechanical;Elastic;Gravitational|gravity;Magnetic;Radiant;Fossil fuels|fossil fuel;Hydrogen;Fission|nuclear fission;Fusion|nuclear fusion;Electromagnetic",
+      nice: [] },
+
+    // ---------------- MATH ----------------
+    { subject: "Math", text: "Name a shape with straight sides", drop: "shape",
+      common: "Square;Triangle;Rectangle",
+      good: "Pentagon;Hexagon;Octagon",
+      rare: "Rhombus|diamond;Trapezoid|trapezium;Parallelogram;Heptagon|septagon;Nonagon|enneagon;Decagon;Kite;Quadrilateral;Polygon;Hendecagon|undecagon;Dodecagon;Star|pentagram",
+      nice: [
+        { a: "circle|oval|ellipse|heart|crescent|semicircle|half circle", m: "Nice try! That shape has curves." },
+        { a: "cube|pyramid|sphere|prism|cylinder|cone", m: "Nice try! That's 3D. Name a flat shape." }
+      ] },
+
+    { subject: "Math", text: "Name a 3D shape", drop: "shape",
+      common: "Cube;Sphere|ball",
+      good: "Cylinder;Cone;Pyramid",
+      rare: "Prism|triangular prism|rectangular prism|hexagonal prism|pentagonal prism;Cuboid|rectangular box|box;Torus|donut|doughnut;Tetrahedron|triangular pyramid;Octahedron;Dodecahedron;Icosahedron;Hemisphere;Ellipsoid|ovoid|egg;Square pyramid;Frustum;Polyhedron;Spheroid",
+      nice: [
+        { a: "square|circle|triangle|rectangle|oval|pentagon|hexagon|octagon", m: "Nice try! That's flat. Name a 3D shape." }
+      ] },
+
+    { subject: "Math", text: "Name a type of triangle", drop: "triangle|triangles|angled|angle",
+      common: "Right",
+      good: "Equilateral",
+      rare: "Isosceles;Scalene;Acute;Obtuse;Equiangular;Oblique",
+      nice: [] },
+
+    { subject: "Math", text: "Name a prime number under 50",
+      common: "2|two;3|three;5|five;7|seven",
+      good: "11|eleven;13|thirteen;17|seventeen;19|nineteen",
+      rare: "23|twenty three;29|twenty nine;31|thirty one;37|thirty seven;41|forty one;43|forty three;47|forty seven",
+      nice: [
+        { a: "1|one", m: "Nice try! 1 is not prime. A prime has exactly two factors." },
+        { a: "53|59|61|67|71|73|79|83|89|97", m: "Nice try! That's prime, but it's over 50." }
+      ] },
+
+    { subject: "Math", text: "Name a unit of measurement",
+      common: "Inch|inches;Foot|feet;Mile;Meter|metre;Pound|lb|lbs;Second|sec;Minute|min;Hour",
+      good: "Yard;Centimeter|centimetre|cm;Kilometer|kilometre|km;Gallon;Ounce|oz;Gram;Liter|litre;Kilogram|kilo|kg;Millimeter|millimetre|mm;Cup;Day;Degree;Quart;Pint;Ton|tonne;Week;Month;Year;Teaspoon;Tablespoon",
+      rare: "Kelvin;Celsius;Fahrenheit;Joule;Watt;Volt;Ampere|amp;Newton;Hertz;Pascal;Calorie;Milliliter|millilitre|ml;Milligram|mg;Light year|lightyear;Acre;Hectare;Fathom;Furlong;Nautical mile;Knot;Decibel;Byte|megabyte|gigabyte|kilobyte|terabyte;Mole;Ohm;Lumen;Candela;Decade;Century;Millisecond;Fluid ounce;Hand;Carat;Stone;Cubit;League;Astronomical unit|au;Parsec;Micrometer|micron;Nanometer;Angstrom;Bushel;Barrel;Kilowatt;Horsepower;Radian",
+      nice: [] },
+
+    // ---------------- GEOGRAPHY ----------------
+    { subject: "Geography", text: "Name a continent",
+      common: "North America;Africa;Asia",
+      good: "South America;Europe;Australia",
+      rare: "Antarctica;Oceania",
+      nice: [
+        { a: "america", m: "Nice try! Which one? North America or South America?" },
+        { a: "pangaea|pangea", m: "Nice try! Pangaea split apart millions of years ago." },
+        { a: "arctic|greenland|north pole", m: "Nice try! That's not one of the 7 continents." }
+      ] },
+
+    { subject: "Geography", text: "Name an ocean", drop: "ocean",
+      common: "Pacific;Atlantic",
+      good: "Indian;Arctic",
+      rare: "Southern|antarctic",
+      nice: [
+        { a: "mediterranean|caribbean|red sea|dead sea|black sea|gulf of mexico|bering sea|north sea|baltic", m: "Nice try! That's a sea, not an ocean." }
+      ] },
+
+    { subject: "Geography", text: "Name a U.S. state", drop: "state",
+      common: "California;Texas;Florida;New York",
+      good: "Hawaii;Alaska;Washington;Ohio;Georgia;Arizona;New Jersey;Pennsylvania;Massachusetts;Vermont;Connecticut;Michigan;Illinois;Colorado;Nevada;North Carolina;Virginia",
+      rare: "Alabama;Arkansas;Delaware;Idaho;Indiana;Iowa;Kansas;Kentucky;Louisiana;Maine;Maryland;Minnesota;Mississippi;Missouri;Montana;Nebraska;New Hampshire;New Mexico;North Dakota;Oklahoma;Oregon;Rhode Island;South Carolina;South Dakota;Tennessee;Utah;West Virginia;Wisconsin;Wyoming",
+      nice: [
+        { a: "washington dc|dc|district of columbia", m: "Nice try! D.C. is the nation's capital, not a state." },
+        { a: "puerto rico|guam", m: "Nice try! That's a U.S. territory, not a state." }
+      ] },
+
+    { subject: "Geography", text: "Name a U.S. state capital",
+      common: "Albany;Boston;Atlanta",
+      good: "Austin;Denver;Phoenix;Honolulu;Sacramento;Nashville;Trenton;Hartford",
+      rare: "Montgomery;Juneau;Little Rock;Tallahassee;Dover;Boise;Springfield;Indianapolis;Des Moines;Topeka;Frankfort;Baton Rouge;Augusta;Annapolis;Lansing;Saint Paul|st paul;Jackson;Jefferson City;Helena;Lincoln;Carson City;Concord;Santa Fe;Raleigh;Bismarck;Columbus;Oklahoma City;Salem;Harrisburg;Providence;Columbia;Pierre;Salt Lake City;Montpelier;Richmond;Olympia;Charleston;Madison;Cheyenne",
+      nice: [
+        { a: "washington dc|dc|washington|district of columbia", m: "Nice try! It's the nation's capital, not a state's." },
+        { a: "new york city|nyc|new york", m: "Nice try! New York's capital is Albany." },
+        { a: "los angeles|la|san francisco|chicago|houston|dallas|miami|philadelphia|seattle|detroit|las vegas|new orleans|buffalo|rochester|syracuse|san diego|portland|baltimore|pittsburgh", m: "Nice try! That's a big city, but not a state capital." }
+      ] },
+
+    { subject: "Geography", text: "Name a country in Africa",
+      common: "Egypt;South Africa",
+      good: "Kenya;Nigeria;Morocco;Ethiopia;Ghana;Madagascar",
+      rare: "Algeria;Angola;Benin;Botswana;Burkina Faso;Burundi;Cabo Verde|cape verde;Cameroon;Central African Republic;Chad;Comoros;Democratic Republic of the Congo|drc|democratic congo|congo kinshasa;Republic of the Congo|congo|congo brazzaville;Djibouti;Equatorial Guinea;Eritrea;Eswatini|swaziland;Gabon;Gambia|the gambia;Guinea;Guinea-Bissau|guinea bissau;Ivory Coast|cote d ivoire|cote divoire;Lesotho;Liberia;Libya;Malawi;Mali;Mauritania;Mauritius;Mozambique;Namibia;Niger;Rwanda;Sao Tome and Principe|sao tome;Senegal;Seychelles;Sierra Leone;Somalia;South Sudan;Sudan;Tanzania;Togo;Tunisia;Uganda;Zambia;Zimbabwe",
+      nice: [
+        { a: "africa", m: "Nice try! That's the continent. Name a country in it." },
+        { a: "sahara|sahara desert", m: "Nice try! That's a desert, not a country." }
+      ] },
+
+    { subject: "Geography", text: "Name a country in South America",
+      common: "Brazil;Argentina",
+      good: "Peru;Chile;Colombia|columbia;Venezuela",
+      rare: "Ecuador;Bolivia;Uruguay;Paraguay;Guyana;Suriname",
+      nice: [
+        { a: "french guiana", m: "Nice try! French Guiana is part of France, not its own country." },
+        { a: "mexico|panama|costa rica|cuba|guatemala|honduras|nicaragua|el salvador|belize|jamaica|puerto rico", m: "Nice try! That's in North America." }
+      ] },
+
+    { subject: "Geography", text: "Name a layer of the Earth", drop: "layer",
+      common: "Crust;Core",
+      good: "Mantle",
+      rare: "Inner core;Outer core;Lithosphere;Asthenosphere;Upper mantle;Lower mantle",
+      nice: [
+        { a: "atmosphere|troposphere|stratosphere|ozone|ozone layer|mesosphere|thermosphere|exosphere", m: "Nice try! That's a layer of the air above Earth." },
+        { a: "magma|lava", m: "Nice try! That's melted rock, not a layer." }
+      ] },
+
+    { subject: "Geography", text: "Name a river", drop: "river",
+      common: "Nile;Amazon;Mississippi;Hudson",
+      good: "Colorado;Missouri;Rio Grande;Thames;Ohio;Mohawk",
+      rare: "Danube;Yangtze;Ganges;Volga;Mekong;Congo;Niger;Zambezi;Tigris;Euphrates;Jordan;Rhine;Seine;Tiber;Indus;Yellow|huang he;Columbia;Snake;Tennessee;Arkansas;Red;St. Lawrence|st lawrence|saint lawrence;Potomac;Delaware;Susquehanna;Connecticut;Charles;Yukon;Mackenzie;Orinoco;Parana;Murray;Darling;Loire;Elbe;Po;Dnieper;Ob;Lena;Yenisei;Amur;Brahmaputra;Irrawaddy;Limpopo;Orange;Chattahoochee;Platte;Sacramento;Willamette;Allegheny;Monongahela;Genesee;Rio de la Plata;Shannon;Avon;Ural;Okavango",
+      nice: [
+        { a: "erie canal|canal", m: "Nice try! A canal is dug by people. Name a river." }
+      ] },
+
+    // ---------------- HISTORY ----------------
+    { subject: "History", text: "Name a U.S. president", people: true,
+      common: "George Washington|washington;Abraham Lincoln|lincoln|abe lincoln;Barack Obama|obama;Donald Trump|trump;Joe Biden|biden",
+      good: "Thomas Jefferson|jefferson;John F. Kennedy|kennedy|jfk|john kennedy;Roosevelt|franklin roosevelt|fdr|franklin d roosevelt|theodore roosevelt|teddy roosevelt|teddy;Ronald Reagan|reagan;Bush|george bush|george w bush|george h w bush;Bill Clinton|clinton;Adams|john adams|john quincy adams;Jimmy Carter|carter;Richard Nixon|nixon",
+      rare: "James Madison|madison;James Monroe|monroe;Andrew Jackson|jackson;Martin Van Buren|van buren;Harrison|william henry harrison|benjamin harrison;John Tyler|tyler;James K. Polk|polk|james polk;Zachary Taylor|taylor;Millard Fillmore|fillmore;Franklin Pierce|pierce;James Buchanan|buchanan;Johnson|andrew johnson|lyndon johnson|lbj;Ulysses S. Grant|grant|ulysses grant;Rutherford B. Hayes|hayes;James Garfield|garfield;Chester Arthur|arthur;Grover Cleveland|cleveland;William McKinley|mckinley;William Howard Taft|taft;Woodrow Wilson|wilson;Warren Harding|harding;Calvin Coolidge|coolidge;Herbert Hoover|hoover;Harry Truman|truman;Dwight Eisenhower|eisenhower|ike;Gerald Ford|ford",
+      nice: [
+        { a: "ben franklin|benjamin franklin|alexander hamilton|hamilton", m: "Nice try! A Founding Father, but never president." },
+        { a: "kamala harris|harris|mike pence|pence|dick cheney|al gore", m: "Nice try! That was a vice president." }
+      ] },
+
+    { subject: "History", text: "Name an ancient civilization", drop: "ancient|civilization|civilisation|empire",
+      common: "Egypt|egyptian|egyptians;Rome|roman|romans;Greece|greek|greeks",
+      good: "China|chinese;Maya|mayan|mayans;Aztec|aztecs;Inca|incas|incan",
+      rare: "Mesopotamia;Sumer|sumerian|sumerians;Babylon|babylonian|babylonians|babylonia;Persia|persian|persians;Indus Valley|harappa|harappan;Assyria|assyrian|assyrians;Phoenicia|phoenician|phoenicians;Carthage;Olmec|olmecs;Hittite|hittites;Minoan|minoans;Mycenae|mycenaean|mycenaeans;Kush|nubia|nubian;Akkad|akkadian|akkadians;Etruscan|etruscans;Celts|celtic;Shang dynasty|shang|zhou|han dynasty|han;Aksum|axum;Maurya|gupta|ancient india|india;Israelites|hebrews;Byzantine|byzantium;Sparta|spartans;Athens|athenians;Troy;Zapotec;Teotihuacan;Nazca;Moche",
+      nice: [
+        { a: "vikings|viking", m: "Nice try! The Vikings came later, in the Middle Ages." },
+        { a: "atlantis", m: "Nice try! Atlantis is a legend, not a real place." }
+      ] },
+
+    { subject: "History", text: "Name a famous explorer", people: true,
+      common: "Christopher Columbus|columbus",
+      good: "Lewis and Clark|lewis|clark|meriwether lewis|william clark;Marco Polo;Ferdinand Magellan|magellan;Sacagawea|sacajawea;Henry Hudson|hudson",
+      rare: "Vasco da Gama|da gama;Leif Erikson|leif ericson|leif;Samuel de Champlain|champlain;Hernan Cortes|cortes|cortez;Francisco Pizarro|pizarro;Ponce de Leon;Hernando de Soto|de soto;John Cabot|cabot;Amerigo Vespucci|vespucci;James Cook|captain cook|cook;Roald Amundsen|amundsen;Ernest Shackleton|shackleton;Robert Peary|peary;Matthew Henson|henson;Zheng He;Ibn Battuta;Neil Armstrong|armstrong;Sally Ride;Amelia Earhart|earhart;Jacques Cartier|cartier;Francis Drake|drake;Walter Raleigh;Daniel Boone|boone;Zebulon Pike|pike;Edmund Hillary|hillary;Tenzing Norgay|tenzing;Jacques Cousteau|cousteau;Bartolomeu Dias|dias;Juan Cabrillo|cabrillo;Coronado;Balboa;Erik the Red;La Salle;Marquette;Joliet|jolliet;Robert Falcon Scott|scott;Giovanni da Verrazzano|verrazzano",
+      nice: [
+        { a: "dora|dora the explorer", m: "Ha! Nice try! Name a real explorer." }
+      ] },
+
+    { subject: "History", text: "Name a Founding Father", people: true,
+      common: "George Washington|washington;Benjamin Franklin|ben franklin|franklin",
+      good: "Thomas Jefferson|jefferson;John Adams|adams;Alexander Hamilton|hamilton",
+      rare: "James Madison|madison;John Jay|jay;John Hancock|hancock;Samuel Adams|sam adams;Paul Revere|revere;Patrick Henry;Thomas Paine|paine;James Monroe|monroe;Gouverneur Morris;Robert Morris;George Mason;Roger Sherman|sherman;John Marshall;Benjamin Rush;Charles Carroll;Elbridge Gerry|gerry;Richard Henry Lee;Charles Pinckney|pinckney;Aaron Burr|burr;Button Gwinnett|gwinnett;Caesar Rodney;Robert Livingston|livingston;Philip Schuyler|schuyler;Rufus King;John Dickinson|dickinson;George Wythe|wythe;Edmund Randolph|randolph;John Witherspoon|witherspoon;Abigail Adams",
+      nice: [
+        { a: "abraham lincoln|lincoln|abe lincoln", m: "Nice try! Lincoln came about 80 years later." }
+      ] },
+
+    // ---------------- CIVICS ----------------
+    { subject: "Civics", text: "Name a title for a leader of a country",
+      common: "President;King;Queen",
+      good: "Prime Minister|pm;Emperor|empress;Dictator;Chancellor",
+      rare: "Pharaoh;Czar|tsar|tzar|czarina|tsarina;Sultan;Shah;Kaiser;Emir|amir;Premier;Monarch;Supreme Leader;Chief|chieftain;Khan;Caesar;Shogun;Raja|rajah|maharaja;Governor-General|governor general;Sheikh|sheik;Taoiseach;Consul;Doge;Regent;Viceroy;Chairman;General Secretary;Tyrant;Pope;Prince|princess;Grand Duke|grand duchess;Head of State",
+      nice: [
+        { a: "mayor|governor", m: "Nice try! That leader runs a city or state, not a country." },
+        { a: "senator|vice president|vp|congressman|judge", m: "Nice try! Close, but that's not the top leader." }
+      ] },
+
+    { subject: "Civics", text: "Name a type of government", drop: "government",
+      common: "Democracy;Monarchy",
+      good: "Dictatorship;Republic",
+      rare: "Oligarchy;Theocracy;Anarchy;Communism|communist;Constitutional monarchy;Absolute monarchy;Federal|federalism|federation;Totalitarian|totalitarianism;Autocracy;Aristocracy;Plutocracy;Direct democracy;Representative democracy;Parliamentary|parliamentary democracy|parliament;Confederation|confederacy;Junta|military junta;Technocracy;Fascism|fascist;Feudalism|feudal;Empire;Kleptocracy;Constitutional republic",
+      nice: [
+        { a: "president|king|queen|prime minister", m: "Nice try! That's a leader. Name a kind of government." }
+      ] },
+
+    { subject: "Civics", text: "Name a type of money from around the world", drop: "money",
+      common: "Dollar|dollars;Cent|cents",
+      good: "Euro;Peso;Pound|pound sterling|british pound;Yen",
+      rare: "Rupee;Yuan|renminbi;Franc;Ruble|rouble;Krona|krone|kronor;Won;Rand;Real|reais;Lira;Shekel;Baht;Dinar;Dirham;Riyal|rial;Ringgit;Rupiah;Dong;Zloty;Forint;Koruna;Naira;Shilling;Cedi;Birr;Kwacha;Lempira;Quetzal;Colon;Sol;Bolivar;Guarani;Boliviano;Leu;Lev;Hryvnia;Tenge;Taka;Afghani;Kyat;Kip;Riel;Tugrik;Pula;Drachma;Mark|deutsche mark;Peseta;Guilder",
+      nice: [
+        { a: "penny|nickel|dime|quarter|half dollar", m: "Nice try! That's a U.S. coin. Think other countries!" },
+        { a: "bitcoin|crypto|credit card|check|gold", m: "Nice try! Name a country's money." }
+      ] },
+
+    { subject: "Civics", text: "Name a civil rights leader", people: true,
+      common: "Martin Luther King Jr.|martin luther king|martin luther king jr|martin luther king junior|mlk|dr king|dr martin luther king;Rosa Parks|parks",
+      good: "Harriet Tubman|tubman;Frederick Douglass|douglass|frederick douglas|douglas;Susan B. Anthony|susan b anthony|susan anthony;Malcolm X",
+      rare: "Ruby Bridges|bridges;Cesar Chavez|chavez;John Lewis;Sojourner Truth;Thurgood Marshall;Medgar Evers|evers;W.E.B. Du Bois|web du bois|w e b du bois|du bois|dubois;Booker T. Washington|booker t washington|booker washington;Elizabeth Cady Stanton|stanton;Dolores Huerta|huerta;Harvey Milk;Fannie Lou Hamer|hamer;Ella Baker;Bayard Rustin|rustin;A. Philip Randolph|a philip randolph|philip randolph;Mary McLeod Bethune|bethune;Ida B. Wells|ida b wells|ida wells;Coretta Scott King|coretta king;Jesse Jackson;Shirley Chisholm|chisholm;Claudette Colvin|colvin;Diane Nash;Ralph Abernathy|abernathy;Stokely Carmichael|carmichael;Andrew Young;James Farmer;Whitney Young;Roy Wilkins;Fred Korematsu|korematsu;Yuri Kochiyama;Larry Itliong;Sylvia Mendez;Marsha P. Johnson|marsha p johnson|marsha johnson;Gloria Steinem|steinem;Alice Paul;Lucretia Mott;Nelson Mandela|mandela;Mahatma Gandhi|gandhi;Desmond Tutu;Jackie Robinson",
+      nice: [
+        { a: "abraham lincoln|lincoln", m: "Nice try! Lincoln was a president who ended slavery." }
+      ] },
+
+    // ---------------- READING AND LANGUAGES ----------------
+    { subject: "Languages", text: "Name a language", drop: "language",
+      common: "English;Spanish",
+      good: "French;Chinese;German;Italian;Japanese;Korean;Arabic;Mandarin;Russian;Portuguese",
+      rare: "Hindi;Swahili;Tagalog|filipino;Cantonese;Latin;Greek;Hebrew;Dutch;Polish;Turkish;Vietnamese;Thai;Urdu;Bengali|bangla;Punjabi;Persian|farsi;Swedish;Norwegian;Danish;Finnish;Irish|gaelic;Welsh;Ukrainian;Czech;Hungarian;Romanian;Indonesian;Malay;Yiddish;Haitian Creole|creole;Navajo;Cherokee;Hawaiian;Zulu;Amharic;Yoruba;Somali;Tamil;Telugu;Gujarati;Marathi;Nepali;Sanskrit;Esperanto;Albanian;Armenian;Icelandic;Catalan;Basque;Mongolian;Khmer;Lao;Burmese;Quechua;Maori;Afrikaans;Serbian;Croatian;Bulgarian;Slovak;Lithuanian;Latvian;Estonian;Georgian;Kurdish;Pashto;Inuktitut;Sign Language|sign|asl|american sign",
+      nice: [
+        { a: "mexican", m: "Nice try! People in Mexico mostly speak Spanish." },
+        { a: "american", m: "Nice try! Most Americans speak English." },
+        { a: "indian", m: "Nice try! India has many languages, like Hindi." },
+        { a: "klingon|elvish|parseltongue|dothraki|minionese", m: "Nice try! That's from a story. Name a real language." },
+        { a: "braille|morse code|morse", m: "Nice try! That's a way to write a language, not a language." }
+      ] },
+
+    { subject: "Reading", text: "Name a Greek god or goddess", drop: "god|goddess",
+      common: "Zeus;Poseidon",
+      good: "Hades;Athena|athene;Apollo;Aphrodite;Hera;Ares",
+      rare: "Hestia;Hephaestus|hephaistos;Demeter;Artemis;Hermes;Dionysus|dionysos;Persephone;Nike;Eros;Gaia|gaea;Uranus|ouranos;Cronus|kronos;Rhea;Helios;Selene;Eos;Pan;Hecate|hekate;Nemesis;Hypnos;Thanatos;Iris;Hebe;Asclepius;Tyche;Nyx;Chaos;Atlas;Prometheus;Oceanus;Hyperion;Themis;Mnemosyne;Triton;Aeolus;Morpheus;Boreas;Eris;Harmonia;Phobos;Deimos;Plutus",
+      nice: [
+        { a: "jupiter|mars|venus|neptune|mercury|pluto|juno|minerva|diana|vulcan|cupid|bacchus|ceres|vesta|saturn|janus", m: "Nice try! That's the Roman name." },
+        { a: "hercules|heracles|achilles|perseus|odysseus|theseus|jason", m: "Nice try! That's a hero, not a god." },
+        { a: "medusa|cyclops|minotaur|pegasus|cerberus|hydra|centaur|siren", m: "Nice try! That's a creature from the myths, not a god." },
+        { a: "thor|odin|loki|freya", m: "Nice try! That's a Norse god, not a Greek one." },
+        { a: "ra|anubis|osiris|isis|horus", m: "Nice try! That's an Egyptian god, not a Greek one." }
+      ] },
+
+    { subject: "Reading", text: "Name a Shakespeare play",
+      common: "Romeo and Juliet|romeo|romeo juliet",
+      good: "Hamlet;Macbeth;A Midsummer Night's Dream|midsummer nights dream|midsummer night dream|midsummer",
+      rare: "Othello;King Lear|lear;The Tempest|tempest;Julius Caesar;Much Ado About Nothing|much ado;Twelfth Night;The Merchant of Venice|merchant of venice;As You Like It;The Taming of the Shrew|taming of the shrew;Richard III|richard the third|richard 3;Henry V|henry the fifth|henry 5;Henry IV|henry the fourth|henry 4;Henry VI|henry the sixth|henry 6;Henry VIII|henry the eighth|henry 8;Richard II|richard the second|richard 2;King John;Antony and Cleopatra;Coriolanus;Titus Andronicus;Timon of Athens;Troilus and Cressida;Cymbeline;The Winter's Tale|winters tale;Pericles;Measure for Measure;All's Well That Ends Well|alls well that ends well;The Comedy of Errors|comedy of errors;Love's Labour's Lost|loves labours lost|loves labors lost;The Two Gentlemen of Verona|two gentlemen of verona;The Merry Wives of Windsor|merry wives of windsor;The Two Noble Kinsmen|two noble kinsmen;Edward III|edward the third",
+      nice: [
+        { a: "sonnets|sonnet", m: "Nice try! Those are poems. Name a play." },
+        { a: "west side story|hamilton", m: "Nice try! That's a musical, not a Shakespeare play." }
+      ] }
+  ]
+};
+
+// =====================================================================
+// 2. STATE: everything that changes while you play.
+// =====================================================================
+const state = {
+  deck: [],           // Prompts not used yet, shuffled
+  round: [],          // The 7 prompts for this round
+  index: 0,           // Which prompt we are on (0 to 6)
+  score: 0,
+  results: [],        // One entry per prompt: what the room answered
+  phase: "ready",     // "ready" (before the clock), "answering", "done"
+  timeLeft: 0,        // Seconds left, as a decimal
+  paused: false,
+  lastTick: 0
+};
+let timerId = null;
+
+// =====================================================================
+// 3. RULES: deciding answers and points. Nothing here draws.
+// =====================================================================
+
+// Turn the answer text from GAME_SPEC into a list the game can search.
+function parseList(text) {
+  if (!text) return [];
+  return text.split(";").map(function (item) {
+    const names = item.split("|");
+    return { show: names[0].trim(), keys: names.map(function (n) { return keyOf(clean(n, [])); }) };
+  });
+}
+
+// Make text easy to compare: lowercase, no accents, no punctuation.
+function clean(text, dropWords) {
+  let s = text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  s = s.replace(/&/g, " and ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  // Ignore titles like "Dr." and "Jr." anywhere.
+  let words = s.split(" ").filter(function (w) { return w && ["dr", "jr", "junior", "sr"].indexOf(w) < 0; });
+  // Ignore little words at the start, like "the" in "the Nile".
+  while (words.length > 1 && ["the", "a", "an"].indexOf(words[0]) >= 0) words.shift();
+  // Ignore filler words, like "river" in "Nile River".
+  if (dropWords.length) {
+    const kept = words.filter(function (w) { return dropWords.indexOf(w) < 0; });
+    if (kept.length) words = kept;
+  }
+  return words.join(" ");
+}
+
+// Treat "lungs" and "lung" as the same thing.
+function keyOf(s) {
+  return (s.length > 3 && s.endsWith("s")) ? s.slice(0, -1) : s;
+}
+
+// Count how many letters differ between two words (for small typos).
+function typoDistance(a, b) {
+  const row = [];
+  for (let j = 0; j <= b.length; j++) row[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const temp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = temp;
+    }
+  }
+  return row[b.length];
+}
+
+// How many typos we forgive, based on word length.
+function typosAllowed(len) {
+  if (len < 5) return 0;
+  if (len < 8) return 1;
+  return 2;
+}
+
+// Get a prompt ready to search (done once per prompt).
+function preparePrompt(p) {
+  if (p.ready) return p;
+  p.drop = p.drop ? p.drop.split("|") : [];
+  p.lists = { common: parseList(p.common), good: parseList(p.good), rare: parseList(p.rare) };
+  p.niceList = (p.nice || []).map(function (n) {
+    return { msg: n.m, keys: n.a.split("|").map(function (x) { return keyOf(clean(x, [])); }) };
+  });
+  p.ready = true;
+  return p;
+}
+
+// Decide what an answer is worth.
+// Returns { kind: "answer", tier, show, fuzzy } or { kind: "nice", msg } or { kind: "unknown" }.
+function judgeAnswer(p, text) {
+  preparePrompt(p);
+  const typed = keyOf(clean(text, p.drop));
+  if (!typed) return { kind: "empty" };
+
+  const all = [];
+  ["common", "good", "rare"].forEach(function (tier) {
+    p.lists[tier].forEach(function (ans) { all.push({ kind: "answer", tier: tier, show: ans.show, keys: ans.keys }); });
+  });
+  p.niceList.forEach(function (n) { all.push({ kind: "nice", msg: n.msg, keys: n.keys }); });
+
+  // 1. Exact match on a right answer, then on a "nice try".
+  for (const e of all) if (e.kind === "answer" && e.keys.indexOf(typed) >= 0) return e;
+  for (const e of all) if (e.kind === "nice" && e.keys.indexOf(typed) >= 0) return e;
+
+  // 2. The last word matches a right answer ("Japanese yen" -> "yen").
+  //    Skipped for people, so "Michael Jackson" is not President Jackson.
+  const words = typed.split(" ");
+  if (words.length > 1 && !p.people) {
+    const last = keyOf(words[words.length - 1]);
+    for (const e of all) if (e.kind === "answer" && e.keys.indexOf(last) >= 0) return Object.assign({ fuzzy: true }, e);
+  }
+
+  // 3. Small typos. Only count it if one answer is clearly the closest.
+  let best = null, bestDist = 99, tie = false;
+  for (const e of all) {
+    for (const k of e.keys) {
+      const d = typoDistance(typed, k);
+      if (d > typosAllowed(k.length)) continue;
+      if (d < bestDist) { best = e; bestDist = d; tie = false; }
+      else if (d === bestDist && e !== best) { tie = true; }
+    }
+  }
+  if (best && !tie) return Object.assign({ fuzzy: true }, best);
+
+  return { kind: "unknown" };
+}
+
+// Shuffle a list in place.
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = list[i]; list[i] = list[j]; list[j] = t;
+  }
+  return list;
+}
+
+// Pick 7 prompts. Prompts don't repeat until every prompt has been used.
+function startRound() {
+  if (state.deck.length < GAME_SPEC.promptsPerRound) {
+    const used = new Set(state.round);
+    const fresh = shuffle(GAME_SPEC.prompts.filter(function (p) { return !used.has(p); }));
+    state.deck = state.deck.concat(fresh.filter(function (p) { return state.deck.indexOf(p) < 0; }));
+  }
+  state.round = state.deck.splice(0, GAME_SPEC.promptsPerRound);
+  state.index = 0;
+  state.score = 0;
+  state.results = [];
+  beginPrompt();
+}
+
+function currentPrompt() { return state.round[state.index]; }
+
+function beginPrompt() {
+  state.phase = "ready";
+  state.timeLeft = GAME_SPEC.secondsPerPrompt;
+  state.paused = false;
+}
+
+function startClock() {
+  state.phase = "answering";
+  state.lastTick = performance.now();
+}
+
+// Called many times a second while the clock runs.
+function tick(now) {
+  if (state.phase !== "answering" || state.paused) { state.lastTick = now; return; }
+  state.timeLeft -= (now - state.lastTick) / 1000;
+  state.lastTick = now;
+  if (state.timeLeft <= 0) {
+    state.timeLeft = 0;
+    finishPrompt(null);
+  }
+}
+
+// The room locked in an answer. Returns what happened.
+function submitAnswer(text) {
+  if (state.phase !== "answering" || state.paused) return null;
+  const result = judgeAnswer(currentPrompt(), text);
+  if (result.kind === "answer") finishPrompt(result);
+  return result;
+}
+
+// End this prompt, with an answer or with no answer (time ran out).
+function finishPrompt(answer) {
+  state.phase = "done";
+  const p = currentPrompt();
+  const pts = answer ? GAME_SPEC.points[answer.tier] : 0;
+  state.score += pts;
+  state.results.push({ prompt: p, answer: answer, points: pts, couldHave: pickCouldHave(p, answer) });
+}
+
+// A few rare answers the room could have said.
+function pickCouldHave(p, answer) {
+  preparePrompt(p);
+  const options = p.lists.rare.map(function (a) { return a.show; })
+    .filter(function (s) { return !answer || s !== answer.show; });
+  return shuffle(options.slice()).slice(0, GAME_SPEC.couldHaveCount);
+}
+
+function isLastPrompt() { return state.index >= state.round.length - 1; }
+function nextPrompt() { state.index++; beginPrompt(); }
+
+// The highest milestone the rocket has passed.
+function heightLabel(score) {
+  let label = GAME_SPEC.groundLabel;
+  GAME_SPEC.milestones.forEach(function (m) { if (score >= m.points) label = m.label; });
+  return label;
+}
+
+// =====================================================================
+// 4. DRAWING: shows the state on screen. Nothing here changes the rules.
+// =====================================================================
+const $ = function (id) { return document.getElementById(id); };
+
+// Height on the sky panel, as a percent from the bottom.
+function heightPercent(points) {
+  const frac = Math.max(0, Math.min(1, points / GAME_SPEC.moonPoints));
+  return 11 + frac * 80;
+}
+
+// Blend between the sky colors as the rocket climbs.
+function skyColor(points) {
+  const c = GAME_SPEC.skyColors;
+  const t = Math.max(0, Math.min(1, points / GAME_SPEC.moonPoints)) * (c.length - 1);
+  const i = Math.min(c.length - 2, Math.floor(t));
+  const f = t - i;
+  const a = hexToRgb(c[i]), b = hexToRgb(c[i + 1]);
+  return "rgb(" + a.map(function (v, k) { return Math.round(v + (b[k] - v) * f); }).join(",") + ")";
+}
+function hexToRgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+
+function buildSky() {
+  const sky = $("sky");
+  sky.querySelectorAll(".mark").forEach(function (el) { el.remove(); });
+  GAME_SPEC.milestones.forEach(function (m) {
+    const line = document.createElement("div");
+    line.className = "mark";
+    line.dataset.points = m.points;
+    line.style.bottom = heightPercent(m.points) + "%";
+    const tag = document.createElement("span");
+    tag.textContent = m.label + " · " + m.points;
+    line.appendChild(tag);
+    sky.appendChild(line);
+  });
+  $("ground").textContent = GAME_SPEC.groundLabel;
+}
+
+function drawSky() {
+  $("sky").style.backgroundColor = skyColor(state.score);
+  $("rocket").style.bottom = "calc(" + heightPercent(state.score) + "% - 0.2em)";
+  document.querySelectorAll(".mark").forEach(function (el) {
+    el.classList.toggle("reached", state.score >= Number(el.dataset.points));
+  });
+}
+
+function drawHud() {
+  $("promptNum").textContent = state.index + 1;
+  $("promptTotal").textContent = state.round.length;
+  $("score").textContent = state.score;
+  const secs = Math.ceil(state.timeLeft);
+  $("timer").textContent = secs;
+  $("timer").classList.toggle("low", state.phase === "answering" && secs <= 5);
+}
+
+function drawPrompt() {
+  const p = currentPrompt();
+  $("subject").textContent = p.subject;
+  $("promptText").textContent = p.text;
+  $("clockBtn").classList.toggle("hidden", state.phase !== "ready");
+  $("answerForm").classList.toggle("hidden", state.phase !== "answering");
+  $("captain").classList.toggle("hidden", state.phase === "done");
+  $("nextBtn").classList.toggle("hidden", state.phase !== "done");
+  $("nextBtn").textContent = isLastPrompt() ? "See how high you got" : "Next prompt";
+  if (state.phase !== "done") $("couldHave").textContent = "";
+}
+
+function setFeedback(text, cls, sub) {
+  const fb = $("feedback");
+  fb.textContent = text;
+  fb.className = cls || "";
+  $("feedbackSub").textContent = sub || "";
+}
+
+// Show how the prompt ended and some rare answers.
+function drawPromptResult() {
+  const r = state.results[state.results.length - 1];
+  if (r.answer) {
+    const a = r.answer;
+    setFeedback(GAME_SPEC.tierWords[a.tier] + "  “" + a.show + "”  +" + r.points, a.tier, "");
+  } else {
+    setFeedback(GAME_SPEC.messages.timeUp, "miss", "");
+  }
+  $("couldHave").textContent = r.couldHave.length ? "Rare answers you could have said: " + r.couldHave.join(", ") : "";
+}
+
+function drawAll() { drawHud(); drawSky(); drawPrompt(); }
+
+function drawEnd() {
+  $("endScore").textContent = state.score + " points";
+  $("endHeight").textContent = state.score >= GAME_SPEC.moonPoints
+    ? GAME_SPEC.messages.perfect
+    : "Your rocket reached: " + heightLabel(state.score);
+  const list = $("endList");
+  list.innerHTML = "";
+  const missed = $("missedList");
+  missed.innerHTML = "";
+  state.results.forEach(function (r) {
+    const li = document.createElement("li");
+    li.appendChild(document.createTextNode(r.prompt.text + ": "));
+    const tag = document.createElement("span");
+    if (r.answer) {
+      tag.className = "tag " + r.answer.tier;
+      tag.textContent = r.answer.show + " (" + GAME_SPEC.tierWords[r.answer.tier].replace("!", "").toLowerCase() + ", +" + r.points + ")";
+    } else {
+      tag.className = "tag none";
+      tag.textContent = "no answer";
+      const m = document.createElement("li");
+      m.textContent = r.prompt.text + ": try " + r.couldHave.join(", ");
+      missed.appendChild(m);
+    }
+    li.appendChild(tag);
+    list.appendChild(li);
+  });
+  $("missedBox").classList.toggle("hidden", missed.children.length === 0);
+}
+
+// =====================================================================
+// 5. INPUT: buttons and the answer box.
+// =====================================================================
+$("startBtn").addEventListener("click", function () { startRound(); showScreen("play"); });
+$("againBtn").addEventListener("click", function () { startRound(); showScreen("play"); });
+
+$("clockBtn").addEventListener("click", function () {
+  startClock();
+  setFeedback("", "", "");
+  drawAll();
+  $("answerInput").value = "";
+  $("answerInput").focus();
+});
+
+$("answerForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const input = $("answerInput");
+  const result = submitAnswer(input.value);
+  if (!result) return;
+  if (result.kind === "empty") {
+    setFeedback(GAME_SPEC.messages.empty, "miss", "");
+  } else if (result.kind === "nice") {
+    setFeedback(result.msg, "miss", GAME_SPEC.messages.tryAgain);
+    input.value = "";
+    input.focus();
+  } else if (result.kind === "unknown") {
+    setFeedback(GAME_SPEC.messages.notOnList, "miss", GAME_SPEC.messages.tryAgain);
+    input.value = "";
+    input.focus();
+  } else {
+    input.blur();
+    drawAll();
+    drawPromptResult();
+    if (result.fuzzy) $("feedbackSub").textContent = GAME_SPEC.messages.readAs + " “" + result.show + ".”";
+  }
+});
+
+$("nextBtn").addEventListener("click", function () {
+  if (isLastPrompt()) { drawEnd(); showScreen("end"); return; }
+  nextPrompt();
+  setFeedback("", "", "");
+  drawAll();
+});
+
+$("pauseBtn").addEventListener("click", function () {
+  state.paused = true;
+  $("pauseCover").classList.remove("hidden");
+});
+$("resumeBtn").addEventListener("click", function () {
+  state.paused = false;
+  state.lastTick = performance.now();
+  $("pauseCover").classList.add("hidden");
+  if (state.phase === "answering") $("answerInput").focus();
+});
+
+// Stop double-tap zoom on phones.
+document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
+
+// =====================================================================
+// 6. SCREENS: which screen shows, and the clock loop.
+// =====================================================================
+function showScreen(name) {
+  $("startScreen").classList.toggle("hidden", name !== "start");
+  $("playScreen").classList.toggle("hidden", name !== "play");
+  $("endScreen").classList.toggle("hidden", name !== "end");
+  if (name === "play") {
+    $("pauseCover").classList.add("hidden");
+    setFeedback("", "", "");
+    buildSky();
+    drawAll();
+    startTimerLoop();
+  } else {
+    stopTimerLoop();
+  }
+}
+
+function startTimerLoop() {
+  stopTimerLoop();
+  timerId = setInterval(function () {
+    const wasAnswering = state.phase === "answering";
+    tick(performance.now());
+    drawHud();
+    // Time ran out on this tick.
+    if (wasAnswering && state.phase === "done") {
+      $("answerInput").blur();
+      drawAll();
+      drawPromptResult();
+    }
+  }, 100);
+}
+function stopTimerLoop() { if (timerId) clearInterval(timerId); timerId = null; }
+
+showScreen("start");
+</script>
+</body>
+</html>
