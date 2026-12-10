@@ -11,16 +11,16 @@ The host picks a round, reads the question, and clicks "Start." The room shouts 
 - **One answer per prompt, like Krillion:** The first answer the game knows locks in the prompt.
 - **5 rounds of 7 prompts, 30 seconds each:** The host picks Round 1 to 5 on the round screen. Each round always has the same 7 prompts, mixed across subjects, with easier ones first. Played rounds are marked.
 - **Common 10, good 25, rare 50:** The game shows the group and the points after each answer.
-- **The game checks every answer:** All 35 prompts have full answer lists built in. It forgives small typos, plurals, and words like "river" or "the."
+- **The game checks every answer:** All 35 prompts have full answer lists built in. It forgives small typos, plurals, and words like "battle" or "the."
 - **"Hmm, not on our list!":** Shows for unknown answers. The room can try again while time is left.
-- **Nice-try answers:** Pterodactyl, Washington D.C., Roman god names, and Hercules each get a friendly message and no points. The room can try again.
+- **Nice-try answers:** Washington D.C., Roman god names, and Hercules each get a friendly message and no points. The room can try again.
 - **Milestones:** The clouds (50), Top of Mount Everest (100), Where jets fly (150), Where space begins (200), The Space Station (275), The Moon (350).
-- **35 school prompts:** Science, math, geography, history, civics, languages, and reading.
+- **35 school prompts:** Science, math, geography, history, civics, and reading.
 
 ## Choices I made
 
 - **Start button.** The timer waits until the host clicks it, so there's time to read the question out loud.
-- **More nice-try answers.** I added ones in the same spirit, such as "1" for prime numbers, a sea for "ocean," "circle" for straight-sided shapes, and Norse gods for Greek gods.
+- **More nice-try answers.** I added ones in the same spirit, such as a sea for "ocean," "the Sun" for planets, "World War 3" for wars, and Norse gods for Greek gods.
 - **Short button words:** Launch, Start, Go!, Override, Next, Results, and Rounds. The timer box says "Question 1 of 7."
 - **Slim prompt bar.** The prompt and results sit on the left, and the buttons on the right, so the bar takes little space.
 - **Rare answers after each prompt.** The game shows 3 rare answers the room could have said, as big gold tags. The end screen lists prompts with no answer.
@@ -28,6 +28,7 @@ The host picks a round, reads the question, and clicks "Start." The room shouts 
 - **Typo check.** If the game guesses a typo, it says "We read that as …" so the host can see what counted.
 - **Made for a laptop on a big screen.** This game is laid out for desktop, not phones. The host types with the keyboard.
 - **Keyboard shortcuts.** Enter opens the round picker, starts the clock, and goes to the next prompt. Keys 1 to 5 pick a round. Esc pauses and resumes. There is no pause button on screen.
+- **New questions (Dec 2026).** You swapped out 7 questions. Out: dinosaur, continent, language, type of cloud, shape with straight sides, prime number, and river. In: ocean animal, country in Europe, mythical creature, famous inventor, famous landmark, planet or moon, and famous battle or war.
 - **Milestones in the sky.** Each milestone is a dashed line with its name and points. It turns gold once the rocket passes it.
 
 ## What I couldn't build

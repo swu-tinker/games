@@ -282,10 +282,10 @@ const GAME_SPEC = {
   ],
   // The 5 rounds. Each lists its 7 prompts in order, easier ones first.
   rounds: [
-    ["Name a dinosaur", "Name a continent", "Name a U.S. president", "Name a 3D shape", "Name a part of a plant", "Name a language", "Name a chemical element"],
-    ["Name an organ in the body", "Name a U.S. state", "Name a shape with straight sides", "Name a Greek god or goddess", "Name a title for a leader of a country", "Name a type of rock", "Name a famous explorer"],
-    ["Name an ocean", "Name a civil rights leader", "Name a type of energy", "Name a unit of measurement", "Name a country in Africa", "Name a type of cloud", "Name a Shakespeare play"],
-    ["Name a bone in the body", "Name a river", "Name a type of money from around the world", "Name a Founding Father", "Name a prime number under 50", "Name a country in South America", "Name a famous scientist"],
+    ["Name an ocean animal", "Name a country in Europe", "Name a U.S. president", "Name a 3D shape", "Name a part of a plant", "Name a mythical creature", "Name a chemical element"],
+    ["Name an organ in the body", "Name a U.S. state", "Name a famous inventor", "Name a Greek god or goddess", "Name a title for a leader of a country", "Name a type of rock", "Name a famous explorer"],
+    ["Name an ocean", "Name a civil rights leader", "Name a type of energy", "Name a unit of measurement", "Name a country in Africa", "Name a famous landmark", "Name a Shakespeare play"],
+    ["Name a bone in the body", "Name a planet or moon", "Name a type of money from around the world", "Name a Founding Father", "Name a famous battle or war", "Name a country in South America", "Name a famous scientist"],
     ["Name a layer of the Earth", "Name a U.S. state capital", "Name a constellation", "Name an ancient civilization", "Name a type of triangle", "Name a type of government", "Name a part of a cell"]
   ],
   messages: {
@@ -317,14 +317,6 @@ const GAME_SPEC = {
         { a: "boulder|pebble|pet rock|gravel|sand", m: "Nice try! That's a size of rock, not a type." }
       ] },
 
-    { subject: "Science", text: "Name a type of cloud", drop: "cloud|clouds",
-      common: "Cumulus",
-      good: "Cirrus;Stratus;Nimbus",
-      rare: "Cumulonimbus|thunderhead;Nimbostratus;Altostratus;Altocumulus;Cirrostratus;Cirrocumulus;Stratocumulus;Lenticular;Mammatus;Fog;Contrail;Noctilucent;Shelf;Wall;Funnel;Pileus;Asperitas;Kelvin-Helmholtz|kelvin helmholtz;Arcus;Pyrocumulus;Cumulus congestus|congestus",
-      nice: [
-        { a: "rain|storm|thunder|fluffy|rainy|gray|grey|white|dark|puffy", m: "Nice try! Use its science name, like cumulus." }
-      ] },
-
     { subject: "Science", text: "Name a part of a plant",
       common: "Root|roots;Stem;Leaf|leaves;Flower",
       good: "Seed;Petal;Pollen;Fruit;Thorn;Bud;Branch;Bark;Trunk",
@@ -349,17 +341,6 @@ const GAME_SPEC = {
       rare: "Tibia|shin|shinbone;Fibula;Humerus|funny;Radius;Ulna;Sternum|breastbone|breast;Scapula|shoulder blade;Carpals|carpal|wrist;Metacarpals|metacarpal;Phalanges|phalanx|finger|toe;Tarsals|tarsal;Metatarsals|metatarsal;Coccyx|tailbone|tail;Sacrum;Hyoid;Stapes|stirrup;Incus|anvil;Malleus|hammer;Maxilla;Zygomatic|cheekbone|cheek;Nasal;Calcaneus|heel;Talus;Ilium;Ischium;Pubis;Atlas;Axis;Frontal;Parietal;Occipital;Temporal;Sphenoid;Ethmoid;Lacrimal;Vomer",
       nice: [] },
 
-    { subject: "Science", text: "Name a dinosaur",
-      common: "T. rex|t rex|trex|tyrannosaurus|tyrannosaurus rex;Triceratops",
-      good: "Stegosaurus;Velociraptor|raptor;Brachiosaurus;Spinosaurus",
-      rare: "Ankylosaurus;Diplodocus;Iguanodon;Apatosaurus;Brontosaurus;Allosaurus;Parasaurolophus;Pachycephalosaurus;Dilophosaurus;Carnotaurus;Gallimimus;Giganotosaurus;Argentinosaurus;Compsognathus;Deinonychus;Oviraptor;Protoceratops;Therizinosaurus;Utahraptor;Baryonyx;Maiasaura;Edmontosaurus;Corythosaurus;Styracosaurus;Microraptor;Archaeopteryx;Coelophysis;Herrerasaurus;Eoraptor;Plateosaurus;Camarasaurus;Mamenchisaurus;Ceratosaurus;Megalosaurus;Albertosaurus;Gorgosaurus;Troodon;Hadrosaurus;Lambeosaurus;Ouranosaurus;Sauropelta;Nodosaurus;Kentrosaurus;Amargasaurus;Dreadnoughtus;Patagotitan;Suchomimus;Irritator;Majungasaurus;Acrocanthosaurus;Carcharodontosaurus;Tarbosaurus;Yutyrannus;Dracorex;Stygimoloch;Psittacosaurus;Pentaceratops;Chasmosaurus;Centrosaurus;Einiosaurus;Pachyrhinosaurus;Saltasaurus;Supersaurus;Sauroposeidon;Seismosaurus;Ornithomimus;Struthiomimus;Minmi;Leaellynasaura;Muttaburrasaurus;Cryolophosaurus;Sinosauropteryx;Dakotaraptor;Austroraptor;Nigersaurus;Mapusaurus;Torosaurus;Scelidosaurus;Heterodontosaurus;Gigantoraptor;Deinocheirus;Edmontonia;Euoplocephalus;Polacanthus;Shunosaurus;Europasaurus;Nothronychus;Alamosaurus;Titanosaurus;Hypsilophodon;Thescelosaurus;Tenontosaurus;Camptosaurus;Dryosaurus",
-      nice: [
-        { a: "pterodactyl|pteranodon|pterosaur|quetzalcoatlus", m: "Nice try! It's a flying reptile, not a dinosaur." },
-        { a: "plesiosaur|mosasaur|ichthyosaur|elasmosaurus|liopleurodon", m: "Nice try! It's a sea reptile, not a dinosaur." },
-        { a: "dimetrodon", m: "Nice try! It lived before the dinosaurs." },
-        { a: "woolly mammoth|mammoth|mastodon|saber tooth tiger|sabertooth|smilodon", m: "Nice try! That's an Ice Age mammal. It lived much later." }
-      ] },
-
     { subject: "Science", text: "Name a famous scientist", people: true,
       common: "Albert Einstein|einstein;Isaac Newton|newton",
       good: "Thomas Edison|edison;Galileo|galileo galilei;Marie Curie|curie|madame curie;Charles Darwin|darwin",
@@ -381,16 +362,31 @@ const GAME_SPEC = {
       rare: "Kinetic;Potential;Chemical;Geothermal;Tidal|tide|tides;Wave|waves;Biomass|wood;Mechanical;Elastic;Gravitational|gravity;Magnetic;Radiant;Fossil fuels|fossil fuel;Hydrogen;Fission|nuclear fission;Fusion|nuclear fusion;Electromagnetic",
       nice: [] },
 
-    // ---------------- MATH ----------------
-    { subject: "Math", text: "Name a shape with straight sides", drop: "shape",
-      common: "Square;Triangle;Rectangle",
-      good: "Pentagon;Hexagon;Octagon",
-      rare: "Rhombus|diamond;Trapezoid|trapezium;Parallelogram;Heptagon|septagon;Nonagon|enneagon;Decagon;Kite;Quadrilateral;Polygon;Hendecagon|undecagon;Dodecagon;Star|pentagram",
+    { subject: "Science", text: "Name an ocean animal",
+      common: "Shark;Dolphin;Whale;Octopus;Fish;Jellyfish",
+      good: "Sea turtle|turtle;Crab;Starfish|sea star;Seahorse|sea horse;Stingray|manta ray|ray;Squid;Seal;Sea lion;Lobster;Clownfish|nemo;Orca|killer whale;Eel;Shrimp;Walrus;Penguin;Sea otter|otter;Manatee;Pufferfish|puffer fish|blowfish;Swordfish;Tuna;Salmon",
+      rare: "Barracuda;Anglerfish;Narwhal;Beluga;Hammerhead shark|hammerhead;Great white shark|great white;Whale shark;Tiger shark;Humpback whale|humpback;Blue whale;Sperm whale;Mola mola|sunfish|ocean sunfish;Moray eel|moray;Nautilus;Cuttlefish;Giant squid;Colossal squid;Sea urchin|urchin;Sea cucumber;Sea anemone|anemone;Coral;Sea slug|nudibranch;Krill;Plankton;Barnacle;Clam;Oyster;Scallop;Mussel;Hermit crab;Horseshoe crab;Spider crab;Dugong;Elephant seal;Leopard seal;Vampire squid;Lionfish;Stonefish;Blobfish;Oarfish;Marlin;Mahi mahi|dolphinfish;Cod;Halibut;Flounder;Sea snake;Sea dragon;Remora;Sawfish;Parrotfish;Angelfish;Triggerfish;Grouper;Snapper;Sardine;Anchovy;Herring;Mackerel;Portuguese man o war|man o war;Box jellyfish;Sea sponge|sponge;Manta;Porpoise;Sea cow",
       nice: [
-        { a: "circle|oval|ellipse|heart|crescent|semicircle|half circle", m: "Nice try! That shape has curves." },
-        { a: "cube|pyramid|sphere|prism|cylinder|cone", m: "Nice try! That's 3D. Name a flat shape." }
+        { a: "mermaid|siren|merman", m: "Nice try! Mermaids are from stories." },
+        { a: "kraken|loch ness monster|sea monster", m: "Nice try! That's a made-up monster." },
+        { a: "seagull|gull|pelican|albatross|puffin", m: "Nice try! That's a bird that flies over the ocean." },
+        { a: "seaweed|kelp|algae|seagrass", m: "Nice try! That's a plant, not an animal." },
+        { a: "frog|alligator|crocodile|hippo|hippopotamus|beaver", m: "Nice try! That lives in fresh water, not the ocean." }
       ] },
 
+    { subject: "Science", text: "Name a planet or moon", drop: "planet|moon",
+      common: "Earth;Mars;Jupiter;Saturn;Moon|earths moon",
+      good: "Venus;Mercury;Neptune;Uranus;Pluto",
+      rare: "Titan;Europa;Ganymede;Callisto;Io;Enceladus;Triton;Charon;Phobos;Deimos;Mimas;Rhea;Iapetus;Dione;Tethys;Hyperion;Phoebe;Titania;Oberon;Miranda;Ariel;Umbriel;Puck;Nereid;Proteus;Amalthea;Himalia;Janus;Epimetheus;Pan;Atlas;Prometheus;Pandora;Helene;Telesto;Calypso;Thebe;Metis;Adrastea;Elara;Pasiphae;Sinope;Lysithea;Carme;Ananke;Leda;Cordelia;Ophelia;Bianca;Cressida;Desdemona;Juliet;Portia;Rosalind;Belinda;Caliban;Sycorax;Prospero;Setebos;Larissa;Galatea;Despina;Thalassa;Nix;Hydra;Kerberos;Styx;Ceres;Eris;Haumea;Makemake;Sedna;Quaoar;Orcus;Gonggong",
+      nice: [
+        { a: "sun", m: "Nice try! The Sun is a star, not a planet or moon." },
+        { a: "comet|halleys comet|asteroid|vesta|pallas|bennu|ryugu|meteor", m: "Nice try! That's a comet or asteroid, not a planet or moon." },
+        { a: "milky way|galaxy|andromeda|orion|big dipper", m: "Nice try! That's too big. It's a galaxy or a group of stars." },
+        { a: "krypton|tatooine|nibiru|arrakis|hoth|namek|gallifrey", m: "Nice try! That's from a story. Name a real one." },
+        { a: "polaris|sirius|betelgeuse|vega|rigel|north star", m: "Nice try! That's a star, not a planet or moon." }
+      ] },
+
+    // ---------------- MATH ----------------
     { subject: "Math", text: "Name a 3D shape", drop: "shape",
       common: "Cube;Sphere|ball",
       good: "Cylinder;Cone;Pyramid",
@@ -405,15 +401,6 @@ const GAME_SPEC = {
       rare: "Isosceles;Scalene;Acute;Obtuse;Equiangular;Oblique",
       nice: [] },
 
-    { subject: "Math", text: "Name a prime number under 50",
-      common: "2|two;3|three;5|five;7|seven",
-      good: "11|eleven;13|thirteen;17|seventeen;19|nineteen",
-      rare: "23|twenty three;29|twenty nine;31|thirty one;37|thirty seven;41|forty one;43|forty three;47|forty seven",
-      nice: [
-        { a: "1|one", m: "Nice try! 1 is not prime. A prime has exactly two factors." },
-        { a: "53|59|61|67|71|73|79|83|89|97", m: "Nice try! That's prime, but it's over 50." }
-      ] },
-
     { subject: "Math", text: "Name a unit of measurement",
       common: "Inch|inches;Foot|feet;Mile;Meter|metre;Pound|lb|lbs;Second|sec;Minute|min;Hour",
       good: "Yard;Centimeter|centimetre|cm;Kilometer|kilometre|km;Gallon;Ounce|oz;Gram;Liter|litre;Kilogram|kilo|kg;Millimeter|millimetre|mm;Cup;Day;Degree;Quart;Pint;Ton|tonne;Week;Month;Year;Teaspoon;Tablespoon",
@@ -421,16 +408,6 @@ const GAME_SPEC = {
       nice: [] },
 
     // ---------------- GEOGRAPHY ----------------
-    { subject: "Geography", text: "Name a continent",
-      common: "North America;Africa;Asia",
-      good: "South America;Europe;Australia",
-      rare: "Antarctica;Oceania",
-      nice: [
-        { a: "america", m: "Nice try! Which one? North America or South America?" },
-        { a: "pangaea|pangea", m: "Nice try! Pangaea split apart millions of years ago." },
-        { a: "arctic|greenland|north pole", m: "Nice try! That's not one of the 7 continents." }
-      ] },
-
     { subject: "Geography", text: "Name an ocean", drop: "ocean",
       common: "Pacific;Atlantic",
       good: "Indian;Arctic",
@@ -485,12 +462,25 @@ const GAME_SPEC = {
         { a: "magma|lava", m: "Nice try! That's melted rock, not a layer." }
       ] },
 
-    { subject: "Geography", text: "Name a river", drop: "river",
-      common: "Nile;Amazon;Mississippi;Hudson",
-      good: "Colorado;Missouri;Rio Grande;Thames;Ohio;Mohawk",
-      rare: "Danube;Yangtze;Ganges;Volga;Mekong;Congo;Niger;Zambezi;Tigris;Euphrates;Jordan;Rhine;Seine;Tiber;Indus;Yellow|huang he;Columbia;Snake;Tennessee;Arkansas;Red;St. Lawrence|st lawrence|saint lawrence;Potomac;Delaware;Susquehanna;Connecticut;Charles;Yukon;Mackenzie;Orinoco;Parana;Murray;Darling;Loire;Elbe;Po;Dnieper;Ob;Lena;Yenisei;Amur;Brahmaputra;Irrawaddy;Limpopo;Orange;Chattahoochee;Platte;Sacramento;Willamette;Allegheny;Monongahela;Genesee;Rio de la Plata;Shannon;Avon;Ural;Okavango",
+    { subject: "Geography", text: "Name a country in Europe",
+      common: "France;Italy;Spain;Germany;England;United Kingdom|uk|u k|britain|great britain",
+      good: "Greece;Ireland;Portugal;Netherlands|holland;Sweden;Norway;Switzerland;Poland;Russia;Scotland;Denmark;Finland;Belgium;Austria;Ukraine",
+      rare: "Wales;Northern Ireland;Iceland;Hungary;Czech Republic|czechia|czech;Romania;Bulgaria;Serbia;Croatia;Slovenia;Slovakia;Bosnia and Herzegovina|bosnia;Montenegro;North Macedonia|macedonia;Albania;Kosovo;Moldova;Belarus;Lithuania;Latvia;Estonia;Luxembourg;Malta;Monaco;Liechtenstein;San Marino;Andorra;Vatican City|vatican;Cyprus;Turkey",
       nice: [
-        { a: "erie canal|canal", m: "Nice try! A canal is dug by people. Name a river." }
+        { a: "europe", m: "Nice try! That's the continent. Name a country in it." },
+        { a: "paris|london|rome|berlin|madrid|moscow|athens|vienna|amsterdam", m: "Nice try! That's a city. Name a country." },
+        { a: "yugoslavia|soviet union|ussr|prussia|czechoslovakia|east germany", m: "Nice try! That country doesn't exist anymore." },
+        { a: "usa|america|canada|mexico|china|japan|india|australia|egypt|brazil|korea|israel|thailand", m: "Nice try! That's not in Europe." },
+        { a: "georgia|armenia|azerbaijan", m: "Nice try! That one is usually counted as Asia." }
+      ] },
+
+    { subject: "Geography", text: "Name a famous landmark",
+      common: "Eiffel Tower|eiffel;Statue of Liberty|liberty|lady liberty;Great Wall of China|great wall|great wall china;Pyramids|great pyramid|pyramid|pyramids of giza|giza|great pyramid of giza",
+      good: "Big Ben;Mount Rushmore|rushmore;Taj Mahal;Colosseum|coliseum;Golden Gate Bridge|golden gate;Leaning Tower of Pisa|leaning tower|tower of pisa|pisa;Stonehenge;Grand Canyon;Niagara Falls|niagara;Mount Everest|everest;Sydney Opera House|opera house;Machu Picchu;Christ the Redeemer|christ redeemer;Buckingham Palace;Empire State Building|empire state;White House",
+      rare: "Petra;Angkor Wat;Moai|easter island statues|easter island;Chichen Itza;Acropolis|parthenon;Sagrada Familia;Burj Khalifa;Kremlin;Red Square;Great Sphinx|sphinx;Hagia Sophia;Forbidden City;Tower Bridge;Tower of London;London Eye;Arc de Triomphe;Notre Dame|notre dame cathedral;Louvre;Versailles;Brandenburg Gate;Neuschwanstein|neuschwanstein castle;Alhambra;Atomium;Matterhorn;Uluru|ayers rock;Great Barrier Reef;Victoria Falls;Mount Fuji|fuji;Table Mountain;Kilimanjaro|mount kilimanjaro;Lincoln Memorial;Washington Monument;Space Needle;Gateway Arch|st louis arch|the arch;Hoover Dam;Alcatraz;Liberty Bell;Hollywood Sign;Times Square;Brooklyn Bridge;Mount Vernon;CN Tower;Borobudur;Petronas Towers|petronas;Tokyo Tower;Tokyo Skytree;Himeji Castle;Potala Palace;Lotus Temple;Gateway of India;Red Fort;Golden Temple;Sigiriya;Terracotta Army|terracotta warriors;Great Zimbabwe;Abu Simbel;Valley of the Kings;Temple of Karnak|karnak;Giants Causeway;Cliffs of Moher;Edinburgh Castle;Blue Mosque;Cappadocia;Trevi Fountain;Sistine Chapel;St. Peters Basilica|st peters basilica|saint peters basilica;Pompeii;Mont Saint-Michel|mont saint michel|mont st michel;Hadrians Wall;Rock of Gibraltar|gibraltar;Berlin Wall;Chrysler Building;Devils Tower;Old Faithful",
+      nice: [
+        { a: "paris|london|rome|new york|new york city|egypt|china|italy|france|india|japan|england", m: "Nice try! That's a city or country. Name a landmark inside it." },
+        { a: "disneyland|disney world|disney|cinderella castle", m: "Nice try! That's a theme park, not a landmark." }
       ] },
 
     // ---------------- HISTORY ----------------
@@ -526,6 +516,26 @@ const GAME_SPEC = {
       rare: "James Madison|madison;John Jay|jay;John Hancock|hancock;Samuel Adams|sam adams;Paul Revere|revere;Patrick Henry;Thomas Paine|paine;James Monroe|monroe;Gouverneur Morris;Robert Morris;George Mason;Roger Sherman|sherman;John Marshall;Benjamin Rush;Charles Carroll;Elbridge Gerry|gerry;Richard Henry Lee;Charles Pinckney|pinckney;Aaron Burr|burr;Button Gwinnett|gwinnett;Caesar Rodney;Robert Livingston|livingston;Philip Schuyler|schuyler;Rufus King;John Dickinson|dickinson;George Wythe|wythe;Edmund Randolph|randolph;John Witherspoon|witherspoon;Abigail Adams",
       nice: [
         { a: "abraham lincoln|lincoln|abe lincoln", m: "Nice try! Lincoln came about 80 years later." }
+      ] },
+
+    { subject: "History", text: "Name a famous inventor", people: true,
+      common: "Thomas Edison|edison;Alexander Graham Bell|graham bell|bell;Wright Brothers|orville wright|wilbur wright|wright|orville and wilbur wright|wilbur and orville wright|wright bros",
+      good: "Benjamin Franklin|ben franklin|franklin;Nikola Tesla|tesla;Henry Ford|ford;Leonardo da Vinci|da vinci|leonardo;Johannes Gutenberg|gutenberg;Steve Jobs|jobs;Bill Gates|gates;Samuel Morse|morse;Eli Whitney|whitney;Guglielmo Marconi|marconi",
+      rare: "Alessandro Volta|volta;George Washington Carver|carver;Garrett Morgan|morgan;Lewis Latimer|latimer;Granville Woods|woods;Madam C. J. Walker|madam cj walker|madam walker|cj walker|c j walker;Elijah McCoy|mccoy;Stephanie Kwolek|kwolek;Hedy Lamarr|lamarr;Grace Hopper|hopper;Ada Lovelace|lovelace;Charles Babbage|babbage;James Watt|watt;Robert Fulton|fulton;John Deere|deere;Cyrus McCormick|mccormick;Elias Howe|howe;Isaac Singer|singer;Charles Goodyear|goodyear;Louis Braille|braille;Louis Pasteur|pasteur;Alfred Nobel|nobel;Karl Benz|benz;Rudolf Diesel|diesel;Gottlieb Daimler|daimler;George Eastman|eastman;Thomas Newcomen|newcomen;Richard Arkwright|arkwright;James Hargreaves|hargreaves;Samuel Colt|colt;Richard Gatling|gatling;Alexander Fleming|fleming;Archimedes;Cai Lun;Bi Sheng;Mary Anderson;Josephine Cochrane|cochrane;Margaret Knight;Ruth Handler|handler;Chester Greenwood|greenwood;Philo Farnsworth|farnsworth;John Logie Baird|baird;Tim Berners-Lee|tim berners lee|berners lee;Willis Carrier|carrier;Percy Spencer;Steve Wozniak|wozniak;Jan Matzeliger|matzeliger;Frederick McKinley Jones;Zhang Heng;Harry Coover;Spencer Silver;Art Fry",
+      nice: [
+        { a: "albert einstein|einstein|isaac newton|newton|marie curie|curie|charles darwin|darwin|galileo", m: "Nice try! A famous scientist, but not known for inventing something." },
+        { a: "elon musk|musk|mark zuckerberg|zuckerberg|jeff bezos|bezos", m: "Nice try! A famous builder of companies, but not an inventor." }
+      ] },
+
+    { subject: "History", text: "Name a famous battle or war", drop: "battle|of",
+      common: "World War 2|world war ii|ww2|wwii|world war two|second world war;World War 1|world war i|ww1|wwi|world war one|first world war|great war;Civil War|american civil war",
+      good: "Revolutionary War|american revolution|revolutionary|american revolutionary war|war independence;Vietnam War|vietnam;Korean War|korea;Cold War;Gulf War|persian gulf war;Gettysburg|battle of gettysburg;Pearl Harbor|attack on pearl harbor|attack pearl harbor;D-Day|d day|normandy|invasion of normandy|invasion normandy;War of 1812|war 1812",
+      rare: "Waterloo|battle of waterloo;Thermopylae|battle of thermopylae;Hastings|battle of hastings;Trafalgar;Bunker Hill;Yorktown;Lexington and Concord|lexington|concord;Saratoga;Alamo;Antietam;Bull Run|first bull run|manassas;Vicksburg;Fort Sumter|sumter;Shiloh;Midway;Iwo Jima;Stalingrad;The Bulge|bulge;Dunkirk;Britain|battle of britain;Okinawa;Guadalcanal;Marathon;Salamis;Gaugamela;Actium;Cannae;Zama;Agincourt;Crecy;Bosworth|bosworth field;Culloden;Austerlitz;Borodino;Leipzig;Verdun;Somme;Ypres;Gallipoli;Lepanto;Little Bighorn|custers last stand;Wounded Knee;Spanish American War|spanish american;Mexican American War|mexican war;Hundred Years War;Thirty Years War;Seven Years War|french and indian war;Peloponnesian War;Punic Wars|punic war;Trojan War|troy;Crimean War;Napoleonic Wars|napoleonic war;Boer War;Opium War|opium wars;Franco-Prussian War|franco prussian war;Russo-Japanese War|russo japanese war;Iraq War;Afghanistan War;Falklands War|falklands;Six-Day War|six day war;Crusades|the crusades|crusade;Trenton;Tet Offensive|tet;Inchon;Chosin Reservoir;Fort Ticonderoga|ticonderoga;Cowpens;Monmouth;Chancellorsville;Fredericksburg;Chickamauga;Appomattox;Mobile Bay;Kursk;Leyte Gulf;Coral Sea;Tours;Poitiers;Edgehill;Naseby;Blenheim;Rorkes Drift;Isandlwana;Adwa|adowa;Tsushima;Plassey;Panipat",
+      nice: [
+        { a: "world war", m: "Nice try! Which one, World War 1 or World War 2?" },
+        { a: "world war 3|ww3|world war iii|world war three|third world war", m: "Nice try! Thankfully that one hasn't happened." },
+        { a: "boston tea party|boston massacre|stamp act", m: "Nice try! That's an event, not a battle or war." },
+        { a: "star wars|clone wars|hunger games|pillow fight|food fight|cola war", m: "Ha! Nice try! Name a real battle or war." }
       ] },
 
     // ---------------- CIVICS ----------------
@@ -564,18 +574,6 @@ const GAME_SPEC = {
       ] },
 
     // ---------------- READING AND LANGUAGES ----------------
-    { subject: "Languages", text: "Name a language", drop: "language",
-      common: "English;Spanish",
-      good: "French;Chinese;German;Italian;Japanese;Korean;Arabic;Mandarin;Russian;Portuguese",
-      rare: "Hindi;Swahili;Tagalog|filipino;Cantonese;Latin;Greek;Hebrew;Dutch;Polish;Turkish;Vietnamese;Thai;Urdu;Bengali|bangla;Punjabi;Persian|farsi;Swedish;Norwegian;Danish;Finnish;Irish|gaelic;Welsh;Ukrainian;Czech;Hungarian;Romanian;Indonesian;Malay;Yiddish;Haitian Creole|creole;Navajo;Cherokee;Hawaiian;Zulu;Amharic;Yoruba;Somali;Tamil;Telugu;Gujarati;Marathi;Nepali;Sanskrit;Esperanto;Albanian;Armenian;Icelandic;Catalan;Basque;Mongolian;Khmer;Lao;Burmese;Quechua;Maori;Afrikaans;Serbian;Croatian;Bulgarian;Slovak;Lithuanian;Latvian;Estonian;Georgian;Kurdish;Pashto;Inuktitut;Sign Language|sign|asl|american sign",
-      nice: [
-        { a: "mexican", m: "Nice try! People in Mexico mostly speak Spanish." },
-        { a: "american", m: "Nice try! Most Americans speak English." },
-        { a: "indian", m: "Nice try! India has many languages, like Hindi." },
-        { a: "klingon|elvish|parseltongue|dothraki|minionese", m: "Nice try! That's from a story. Name a real language." },
-        { a: "braille|morse code|morse", m: "Nice try! That's a way to write a language, not a language." }
-      ] },
-
     { subject: "Reading", text: "Name a Greek god or goddess", drop: "god|goddess",
       common: "Zeus;Poseidon",
       good: "Hades;Athena|athene;Apollo;Aphrodite;Hera;Ares",
@@ -586,6 +584,18 @@ const GAME_SPEC = {
         { a: "medusa|cyclops|minotaur|pegasus|cerberus|hydra|centaur|siren", m: "Nice try! That's a creature from the myths, not a god." },
         { a: "thor|odin|loki|freya", m: "Nice try! That's a Norse god, not a Greek one." },
         { a: "ra|anubis|osiris|isis|horus", m: "Nice try! That's an Egyptian god, not a Greek one." }
+      ] },
+
+    { subject: "Reading", text: "Name a mythical creature",
+      common: "Dragon;Unicorn;Mermaid;Fairy",
+      good: "Phoenix;Griffin|gryphon|griffon;Centaur;Pegasus;Minotaur;Cyclops;Werewolf;Vampire;Troll;Bigfoot|sasquatch;Loch Ness Monster|nessie|loch ness;Yeti|abominable snowman;Kraken;Hydra;Medusa;Leprechaun;Goblin;Ogre;Elf;Genie|djinn",
+      rare: "Cerberus;Chimera;Basilisk;Sphinx;Harpy;Siren;Satyr|faun;Banshee;Kitsune;Kappa;Tengu;Oni;Thunderbird;Wendigo;Chupacabra;Jackalope;Gargoyle;Golem;Behemoth;Leviathan;Manticore;Hippogriff;Nymph;Selkie;Kelpie;Pixie;Sprite;Gnome;Dwarf;Imp;Gorgon;Wyvern;Roc;Hellhound|hell hound;Fenrir;Jormungandr|world serpent;Sleipnir;Valkyrie;Dryad;Naiad;Ghoul;Mothman;Jersey Devil;Bunyip;Baku;Qilin|kirin;Fenghuang;Anansi;Rakshasa;Garuda;Hippocampus;Cockatrice;Salamander;Ifrit;Lamia;Typhon;Scylla;Charybdis;Echidna;Ladon;Nemean Lion;Naga;Brownie;Changeling;Will-o-the-wisp|will o the wisp;Hobgoblin;Ent;Orc;Balrog",
+      nice: [
+        { a: "dinosaur|dino|megalodon|dodo|woolly mammoth|mammoth|sabertooth", m: "Nice try! That was a real animal." },
+        { a: "zeus|poseidon|thor|odin|apollo|hades|athena", m: "Nice try! That's a god, not a creature." },
+        { a: "hercules|achilles|perseus|odysseus|theseus", m: "Nice try! That's a hero from the myths, not a creature." },
+        { a: "godzilla|king kong|pokemon|pikachu", m: "Nice try! That's a movie or game monster, not from old myths." },
+        { a: "ghost|zombie|skeleton", m: "Nice try! That's spooky, but it's not an animal-like creature from myths." }
       ] },
 
     { subject: "Reading", text: "Name a Shakespeare play",
