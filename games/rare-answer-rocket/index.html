@@ -80,9 +80,7 @@
 
   /* Prompt box at the bottom */
   #panel { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(880px, 64vw); padding: 20px 24px; z-index: 3; display: flex; flex-direction: column; gap: 14px; }
-  .row1 { display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-sm); }
   #subject { color: var(--cyan-light); letter-spacing: 2px; text-transform: uppercase; }
-  #captain { color: var(--gold); }
   #promptText { margin: 0; font-size: var(--text-lg); line-height: 1.2; color: #FFFFFF; font-weight: normal; }
   #answerForm { display: flex; gap: 12px; }
   #answerInput { flex: 1; min-width: 0; font-family: inherit; font-size: var(--text-md); padding: 8px 14px; color: #FFFFFF; background: #020A14; border: 3px solid var(--cyan-light); border-radius: 0; outline: none; }
@@ -180,7 +178,6 @@
 
 <!-- Prompt box -->
 <div id="panel" class="box hidden">
-  <div class="row1"><span id="captain">CAPTAIN, MAKE THE CALL!</span></div>
   <h2 id="promptText"></h2>
   <button id="clockBtn" class="pixbtn">Start the clock</button>
   <form id="answerForm" class="hidden" autocomplete="off">
@@ -267,12 +264,12 @@ const GAME_SPEC = {
   // and the real height in kilometers (for the altitude box).
   groundLabel: "the snowy town",
   milestones: [
-    { points: 50,  label: "The clouds",           fact: "Most clouds float about 2 km up", km: 2 },
-    { points: 100, label: "Top of Mount Everest", fact: "The tallest mountain: 8.8 km",    km: 8.8 },
-    { points: 150, label: "Where jets fly",       fact: "Jets cruise about 11 km up",      km: 11 },
-    { points: 200, label: "Where space begins",   fact: "Space starts 100 km up",          km: 100 },
+    { points: 50,  label: "The clouds",           fact: "", km: 2 },
+    { points: 100, label: "Top of Mount Everest", fact: "",    km: 8.8 },
+    { points: 150, label: "Where jets fly",       fact: "",      km: 11 },
+    { points: 200, label: "Where space begins",   fact: "",          km: 100 },
     { points: 275, label: "The Space Station",    fact: "",      km: 400 },
-    { points: 350, label: "The Moon",             fact: "384,400 km away. You made it!",   km: 384400 }
+    { points: 350, label: "The Moon",             fact: "",   km: 384400 }
   ],
   // The 5 rounds. Each lists its 7 prompts in order, easier ones first.
   rounds: [
@@ -1330,7 +1327,6 @@ function drawPrompt() {
   $("promptText").textContent = p.text;
   $("clockBtn").classList.toggle("hidden", state.phase !== "ready");
   $("answerForm").classList.toggle("hidden", state.phase !== "answering");
-  $("captain").classList.toggle("hidden", state.phase === "done");
   $("nextBtn").classList.toggle("hidden", state.phase !== "done");
   $("overrideBtn").classList.toggle("hidden", !canOverride());
   $("nextBtn").firstChild.textContent = isLastPrompt() ? "See how high you got" : "Next prompt";
