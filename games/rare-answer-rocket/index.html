@@ -140,11 +140,11 @@
   #startBtn { font-size: var(--btn); padding: 22px 46px; }
   #endScreen { position: fixed; z-index: 5; right: 3vw; top: 140px; bottom: 4vh; width: min(640px, 44vw); display: flex; flex-direction: column; }
   #endCard { padding: 24px 26px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-  #endCard h2 { margin: 0; font-size: var(--big); font-weight: normal; color: #FFFFFF; }
   #endHeight { margin: 0; font-size: var(--text-md); line-height: 1.2; color: var(--gold); text-shadow: 0 0 10px rgba(255, 207, 74, 0.6); }
-  #endList, #missedList { margin: 0; padding-left: 30px; font-size: var(--text-sm); line-height: 1.2; }
-  #missedList { color: #C9D6EE; }
-  #endCard h3 { margin: 6px 0 0; font-size: var(--text-sm); font-weight: normal; color: var(--cyan-light); }
+  #endList { margin: 0; padding-left: 30px; font-size: var(--text-sm); line-height: 1.2; }
+  #endList li { margin-bottom: 8px; }
+  .rareLine { display: block; padding-left: 12px; color: #C9D6EE; }
+  .rareLine.got { color: var(--rare); }
   .tag.common { color: var(--common); } .tag.good { color: var(--good); } .tag.rare { color: var(--rare); } .tag.none { color: var(--miss); }
   .endBack { align-self: center; font-size: var(--text-sm); color: var(--cyan-light); }
   #pauseCover { position: fixed; inset: 0; z-index: 7; background: rgba(2, 6, 14, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; font-size: var(--big); color: #FFFFFF; }
@@ -229,14 +229,9 @@
 <!-- End screen -->
 <div id="endScreen" class="hidden">
   <div id="endCard" class="box">
-    <h2 id="endTitle">ROUND OVER!</h2>
     <p id="endHeight"></p>
     <ol id="endList"></ol>
-    <div id="missedBox">
-      <h3>RARE ANSWERS YOU MISSED</h3>
-      <ul id="missedList"></ul>
-    </div>
-    <button id="againBtn" class="pixbtn">Rounds</button>
+    <button id="againBtn" class="pixbtn">Home</button>
     <a class="endBack" href="../../">&lt; All games</a>
   </div>
 </div>
@@ -1398,9 +1393,8 @@ function drawEnd() {
   const perfect = state.score >= GAME_SPEC.moonPoints;
   $("endHeight").textContent = state.score + " POINTS. " + (perfect ? GAME_SPEC.messages.perfect : "YOUR ROCKET REACHED " + heightLabel(state.score).toUpperCase() + "!");
   view.party = perfect;
-  $("endTitle").textContent = "ROUND " + state.roundNumber + " OVER!";
-  const list = $("endList"), missed = $("missedList");
-  list.innerHTML = ""; missed.innerHTML = "";
+  const list = $("endList");
+  list.innerHTML = "";
   state.results.forEach(function (r) {
     const li = document.createElement("li");
     li.appendChild(document.createTextNode(r.prompt.text + ": "));
@@ -1413,14 +1407,18 @@ function drawEnd() {
       tag.textContent = "no answer";
     }
     li.appendChild(tag);
-    list.appendChild(li);
-    if (!r.answer || r.answer.tier !== "rare") {
-      const m = document.createElement("li");
-      m.textContent = r.prompt.text + ": " + r.couldHave.join(", ");
-      missed.appendChild(m);
+    // Under each question: the rare answers the room could have said.
+    const line = document.createElement("span");
+    if (r.answer && r.answer.tier === "rare") {
+      line.className = "rareLine got";
+      line.textContent = "You got a rare one!";
+    } else {
+      line.className = "rareLine";
+      line.textContent = "Rare: " + r.couldHave.join(", ");
     }
+    li.appendChild(line);
+    list.appendChild(li);
   });
-  $("missedBox").classList.toggle("hidden", missed.children.length === 0);
 }
 
 function drawAll() { drawHud(); drawPrompt(); }
