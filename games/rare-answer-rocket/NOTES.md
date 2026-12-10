@@ -2,7 +2,7 @@
 
 ## How to play
 
-The host picks a round, reads the question, and clicks "Clock." The room shouts answers, and the host types one in 30 seconds. Rarer answers push the rocket higher, and 7 rare answers reach the Moon. Pick Round 1 to 5 before each round.
+The host picks a round, reads the question, and clicks "Start." The room shouts answers, and the host types one in 30 seconds. Rarer answers push the rocket higher, and 7 rare answers reach the Moon. Pick Round 1 to 5 before each round.
 
 ## From the plan
 
@@ -19,9 +19,9 @@ The host picks a round, reads the question, and clicks "Clock." The room shouts 
 
 ## Choices I made
 
-- **Clock button.** The timer waits until the host clicks it, so there's time to read the question out loud.
+- **Start button.** The timer waits until the host clicks it, so there's time to read the question out loud.
 - **More nice-try answers.** I added ones in the same spirit, such as "1" for prime numbers, a sea for "ocean," "circle" for straight-sided shapes, and Norse gods for Greek gods.
-- **Short button words:** Launch, Clock, Go!, Override, Next, Results, and Rounds. The timer box says "Question 1 of 7."
+- **Short button words:** Launch, Start, Go!, Override, Next, Results, and Rounds. The timer box says "Question 1 of 7."
 - **Slim prompt bar.** The prompt and results sit on the left, and the buttons on the right, so the bar takes little space.
 - **Rare answers after each prompt.** The game shows 3 rare answers the room could have said, as big gold tags. The end screen lists prompts with no answer.
 - **Override button.** After a common or good answer, after "not on our list," or after time runs out, the host can click "Override." The answer counts as rare, and the rocket climbs the rest of the way. The end screen marks these with "override."
