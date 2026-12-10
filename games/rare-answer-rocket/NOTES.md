@@ -29,6 +29,7 @@ The host picks a round, reads the question, and clicks "Start." The room shouts 
 - **Made for a laptop on a big screen.** This game is laid out for desktop, not phones. The host types with the keyboard.
 - **Keyboard shortcuts.** Enter opens the round picker, starts the clock, and goes to the next prompt. Keys 1 to 5 pick a round. Esc pauses and resumes. There is no pause button on screen.
 - **New questions (Dec 2026).** You swapped out 7 questions. Out: dinosaur, continent, language, type of cloud, shape with straight sides, prime number, and river. In: ocean animal, country in Europe, mythical creature, famous inventor, famous landmark, planet or moon, and famous battle or war.
+- **Reptile or amphibian (Dec 2026).** This question replaced "Name a U.S. state" in Round 2.
 - **Harder rare answers (Dec 2026).** Answers kids learn in class moved from rare to good, like "prism," the zodiac signs, and the Olympian gods. For bones, everyday names ("finger bone") count as good, and science names ("phalanges") count as rare.
 - **Milestones in the sky.** Each milestone is a dashed line with its name and points. It turns gold once the rocket passes it.
 

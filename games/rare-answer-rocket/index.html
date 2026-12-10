@@ -283,7 +283,7 @@ const GAME_SPEC = {
   // The 5 rounds. Each lists its 7 prompts in order, easier ones first.
   rounds: [
     ["Name an ocean animal", "Name a country in Europe", "Name a U.S. president", "Name a 3D shape", "Name a part of a plant", "Name a mythical creature", "Name a chemical element"],
-    ["Name an organ in the body", "Name a U.S. state", "Name a famous inventor", "Name a Greek god or goddess", "Name a title for a leader of a country", "Name a type of rock", "Name a famous explorer"],
+    ["Name an organ in the body", "Name a reptile or amphibian", "Name a famous inventor", "Name a Greek god or goddess", "Name a title for a leader of a country", "Name a type of rock", "Name a famous explorer"],
     ["Name an ocean", "Name a civil rights leader", "Name a type of energy", "Name a unit of measurement", "Name a country in Africa", "Name a famous landmark", "Name a Shakespeare play"],
     ["Name a bone in the body", "Name a planet or moon", "Name a type of money from around the world", "Name a Founding Father", "Name a famous battle or war", "Name a country in South America", "Name a famous scientist"],
     ["Name a layer of the Earth", "Name a U.S. state capital", "Name a constellation", "Name an ancient civilization", "Name a type of triangle", "Name a type of government", "Name a part of a cell"]
@@ -386,6 +386,17 @@ const GAME_SPEC = {
         { a: "polaris|sirius|betelgeuse|vega|rigel|north star", m: "Nice try! That's a star, not a planet or moon." }
       ] },
 
+    { subject: "Science", text: "Name a reptile or amphibian",
+      common: "Snake;Frog;Turtle;Lizard;Alligator;Crocodile",
+      good: "Toad;Salamander;Tortoise;Gecko;Iguana;Chameleon;Rattlesnake;Cobra;Python;Boa|boa constrictor;Anaconda;Newt;Sea turtle;Tree frog;Bullfrog;Box turtle;Snapping turtle;Garter snake;Bearded dragon;Poison dart frog|poison frog",
+      rare: "Axolotl;Komodo dragon|komodo;Gila monster;Monitor lizard|monitor;Skink;Blue-tongued skink|blue tongued skink;Anole;Horned lizard|horned toad;Frilled lizard;Basilisk lizard|jesus lizard;Caiman;Gharial;Tuatara;Caecilian;Mudpuppy;Hellbender;Olm;Black mamba|mamba;King cobra;Copperhead;Cottonmouth|water moccasin;Coral snake;Viper;Adder;Sidewinder;Taipan;Boomslang;Kingsnake|king snake;Milk snake;Corn snake;Ball python;Reticulated python;Leatherback;Loggerhead;Hawksbill;Green sea turtle;Galapagos tortoise|giant tortoise;Leopard gecko;Thorny devil;Glass frog;Goliath frog;Cane toad;Spadefoot toad;Fire salamander;Spotted salamander;Red-eyed tree frog|red eyed tree frog;Marine iguana;Chuckwalla;Water dragon;Slow worm;Flying dragon|draco lizard;Collared lizard;Whiptail;Alligator snapping turtle;Softshell turtle;Painted turtle;Red-eared slider|red eared slider|slider;Terrapin;Mata mata",
+      nice: [
+        { a: "dinosaur|t rex|trex|pterodactyl|velociraptor", m: "Nice try! Dinosaurs died out long ago. Name one alive today." },
+        { a: "dragon", m: "Nice try! Dragons are from stories. Name a real one." },
+        { a: "tadpole", m: "Nice try! A tadpole is a baby frog. Try another!" },
+        { a: "worm|earthworm|slug|snail|eel|fish|spider|lobster|crab", m: "Nice try! That's not a reptile or amphibian." }
+      ] },
+
     // ---------------- MATH ----------------
     { subject: "Math", text: "Name a 3D shape", drop: "shape",
       common: "Cube;Sphere|ball",
@@ -414,15 +425,6 @@ const GAME_SPEC = {
       rare: "Southern|antarctic",
       nice: [
         { a: "mediterranean|caribbean|red sea|dead sea|black sea|gulf of mexico|bering sea|north sea|baltic", m: "Nice try! That's a sea, not an ocean." }
-      ] },
-
-    { subject: "Geography", text: "Name a U.S. state", drop: "state",
-      common: "California;Texas;Florida;New York",
-      good: "Hawaii;Alaska;Washington;Ohio;Georgia;Arizona;New Jersey;Pennsylvania;Massachusetts;Vermont;Connecticut;Michigan;Illinois;Colorado;Nevada;North Carolina;Virginia;Oregon;Utah;Tennessee;Kentucky;Louisiana;Minnesota;Maryland;Maine;Oklahoma;Indiana;Missouri;New Mexico;Wisconsin;Alabama;Mississippi",
-      rare: "Arkansas;Delaware;Idaho;Iowa;Kansas;Montana;Nebraska;New Hampshire;North Dakota;Rhode Island;South Carolina;South Dakota;West Virginia;Wyoming",
-      nice: [
-        { a: "washington dc|dc|district of columbia", m: "Nice try! D.C. is the nation's capital, not a state." },
-        { a: "puerto rico|guam", m: "Nice try! That's a U.S. territory, not a state." }
       ] },
 
     { subject: "Geography", text: "Name a U.S. state capital",
