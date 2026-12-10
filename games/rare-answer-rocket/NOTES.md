@@ -2,7 +2,7 @@
 
 ## How to play
 
-The host reads a prompt and taps "Start the clock." The room shouts answers, the captain picks one, and the host types it in 30 seconds. Rarer answers push the rocket higher, and 7 rare answers reach the Moon. Pick Round 1 to 5 before each round.
+The host picks a round, reads the question, and clicks "Clock." The room shouts answers, and the host types one in 30 seconds. Rarer answers push the rocket higher, and 7 rare answers reach the Moon. Pick Round 1 to 5 before each round.
 
 ## From the plan
 
@@ -19,11 +19,12 @@ The host reads a prompt and taps "Start the clock." The room shouts answers, the
 
 ## Choices I made
 
-- **Start the clock button.** The timer waits until the host taps it, so there's time to read the prompt out loud.
+- **Clock button.** The timer waits until the host clicks it, so there's time to read the question out loud.
 - **More nice-try answers.** I added ones in the same spirit, such as "1" for prime numbers, a sea for "ocean," "circle" for straight-sided shapes, and Norse gods for Greek gods.
+- **Short button words:** Launch, Clock, Lock, Override, Next, Results, and Rounds. The timer box says "Question 1 of 7."
 - **Slim prompt bar.** The prompt and results sit on the left, and the buttons on the right, so the bar takes little space.
 - **Rare answers after each prompt.** The game shows 3 rare answers the room could have said, as big gold tags. The end screen lists prompts with no answer.
-- **Override button.** After a common or good answer, after "not on our list," or after time runs out, the host can click "Override: make it rare +50." The answer counts as rare, and the rocket climbs the rest of the way. The end screen marks these with "override."
+- **Override button.** After a common or good answer, after "not on our list," or after time runs out, the host can click "Override." The answer counts as rare, and the rocket climbs the rest of the way. The end screen marks these with "override."
 - **Typo check.** If the game guesses a typo, it says "We read that as …" so the host can see what counted.
 - **Made for a laptop on a big screen.** This game is laid out for desktop, not phones. The host types with the keyboard.
 - **Keyboard shortcuts.** Enter opens the round picker, starts the clock, and goes to the next prompt. Keys 1 to 5 pick a round. Esc pauses and resumes. There is no pause button on screen.

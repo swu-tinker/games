@@ -81,7 +81,7 @@
   /* Prompt box at the bottom */
   #panel { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(1020px, 72vw); padding: 14px 18px; z-index: 3; display: flex; align-items: center; gap: 18px; }
   #panel .main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-  #panel .side { flex: none; width: 240px; display: flex; flex-direction: column; gap: 10px; }
+  #panel .side { flex: none; width: 190px; display: flex; flex-direction: column; gap: 10px; }
   #panel .side .pixbtn { width: 100%; padding: 14px 10px; line-height: 1.4; }
   .resultRow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
   #subject { color: var(--cyan-light); letter-spacing: 2px; text-transform: uppercase; }
@@ -172,7 +172,7 @@
     <div id="altVal" class="val">0 KM</div>
   </div>
   <div id="timerBox" class="box">
-    <div class="lbl">PROMPT <span id="promptNum">1</span> OF <span id="promptTotal">7</span></div>
+    <div class="lbl">QUESTION <span id="promptNum">1</span> OF <span id="promptTotal">7</span></div>
     <div id="timer">30</div>
   </div>
   <div id="scoreBox" class="box">
@@ -192,10 +192,10 @@
     <div id="couldHave"></div>
   </div>
   <div class="side">
-    <button id="clockBtn" class="pixbtn">Start the clock</button>
-    <button id="lockBtn" class="pixbtn green hidden" type="submit" form="answerForm">Lock it in</button>
-    <button id="overrideBtn" class="pixbtn dark hidden">Make it rare</button>
-    <button id="nextBtn" class="pixbtn hidden">Next prompt</button>
+    <button id="clockBtn" class="pixbtn">Clock</button>
+    <button id="lockBtn" class="pixbtn green hidden" type="submit" form="answerForm">Lock</button>
+    <button id="overrideBtn" class="pixbtn dark hidden">Override</button>
+    <button id="nextBtn" class="pixbtn hidden">Next</button>
   </div>
 </div>
 
@@ -207,7 +207,7 @@
     <ol>
       <li>The room shouts answers.</li>
       <li>Common answers nudge the rocket. Rare ones blast it high!</li>
-      <li>7 prompts, 30 seconds each. All rare = the Moon!</li>
+      <li>7 questions, 30 seconds each. All rare = the Moon!</li>
     </ol>
     <div class="chips">
       <span class="chip common">COMMON +10</span>
@@ -215,7 +215,7 @@
       <span class="chip rare">RARE +50</span>
     </div>
   </div>
-  <button id="startBtn" class="pixbtn">Launch!</button>
+  <button id="startBtn" class="pixbtn">Launch</button>
   </div>
 </div>
 
@@ -235,7 +235,7 @@
       <h3>RARE ANSWERS YOU MISSED</h3>
       <ul id="missedList"></ul>
     </div>
-    <button id="againBtn" class="pixbtn">Pick a round</button>
+    <button id="againBtn" class="pixbtn">Rounds</button>
     <a class="endBack" href="../../">&lt; All games</a>
   </div>
 </div>
@@ -1337,7 +1337,7 @@ function drawPrompt() {
   $("lockBtn").classList.toggle("hidden", state.phase !== "answering");
   $("nextBtn").classList.toggle("hidden", state.phase !== "done");
   $("overrideBtn").classList.toggle("hidden", !canOverride());
-  $("nextBtn").firstChild.textContent = isLastPrompt() ? "See how high you got" : "Next prompt";
+  $("nextBtn").firstChild.textContent = isLastPrompt() ? "Results" : "Next";
   if (state.phase !== "done") $("couldHave").textContent = "";
 }
 function setFeedback(text, cls, sub) {
