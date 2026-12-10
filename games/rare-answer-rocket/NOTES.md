@@ -38,7 +38,7 @@ Nothing from the plan was left out.
 - **Snowy holiday town.** Houses with snowy roofs, blinking lights, wreaths, decorated trees, a snowman, and falling snow.
 - **The sky darkens as you climb.** Sunny blue at the town, then deep blue, then black space with twinkling stars.
 - **Sights on the way up.** Clouds, Mount Everest rising out of the clouds, jets with white trails, satellites, the Space Station, and the Moon.
-- **Blocky pixel font** (Press Start 2P), built into the game file.
+- **Two fonts, built into the game file.** VT323 (tall, easy-to-read letters, the same font Krillion uses) for prompts, answers, facts, and instructions. Press Start 2P (chunky arcade letters) for the title, timer, score, buttons, and pop-up words. Both are free fonts from Google Fonts.
 - **Glowing scoreboard boxes** for altitude, the timer, and the score. The altitude box shows real kilometers.
 - **Big pop-up words** ("RARE! +50") with sparkles. Rare answers get the biggest burst.
 - **Fireworks** after a perfect round.
