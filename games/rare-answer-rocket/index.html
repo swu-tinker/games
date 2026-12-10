@@ -109,6 +109,10 @@
   /* Start, end, and pause screens */
   .back { position: fixed; top: 16px; left: 18px; z-index: 6; padding: 10px 12px; font-size: 12px; color: #FFFFFF; text-decoration: none; background: rgba(0, 0, 0, 0.45); text-shadow: 2px 2px 0 #000; }
   #startScreen { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7vh 0 5vh; }
+  #roundScreen { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7vh 0 12vh; }
+  #roundButtons { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; max-width: 94vw; }
+  .roundBtn { font-size: 22px; padding: 22px 26px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .roundBtn small { margin: 0; font-size: 10px; }
   .startBottom { display: flex; flex-direction: column; align-items: center; gap: 22px; }
   h1 { margin: 0; text-align: center; font-size: clamp(30px, 4.4vw, 66px); line-height: 1.35; font-weight: normal; color: var(--gold);
     text-shadow: 4px 4px 0 #7A3B00, 8px 8px 0 rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 207, 74, 0.5); }
@@ -151,23 +155,20 @@
   <div id="altBox" class="box">
     <div class="lbl">ALTITUDE</div>
     <div id="altVal" class="val">0 KM</div>
-    <div class="bar"><i id="moonFill"></i></div>
-    <div class="barlbl">TO THE MOON</div>
   </div>
   <div id="timerBox" class="box">
-    <div class="lbl">PROMPT <span id="promptNum">1</span> OF <span id="promptTotal">7</span></div>
+    <div class="lbl">ROUND <span id="roundNum">1</span> · PROMPT <span id="promptNum">1</span> OF <span id="promptTotal">7</span></div>
     <div id="timer">30</div>
   </div>
   <div id="scoreBox" class="box">
     <div class="lbl">SCORE</div>
     <div id="score" class="val">0</div>
   </div>
-  <button id="pauseBtn" class="pixbtn dark" aria-label="Pause">II</button>
 </div>
 
 <!-- Prompt box -->
 <div id="panel" class="box hidden">
-  <div class="row1"><span id="subject"></span><span id="captain">CAPTAIN, MAKE THE CALL!</span></div>
+  <div class="row1"><span id="captain">CAPTAIN, MAKE THE CALL!</span></div>
   <h2 id="promptText"></h2>
   <button id="clockBtn" class="pixbtn">Start the clock<small>ENTER</small></button>
   <form id="answerForm" class="hidden" autocomplete="off">
@@ -188,7 +189,7 @@
     <ol>
       <li>The room shouts answers. The captain picks ONE.</li>
       <li>Common answers nudge the rocket. Rare ones blast it high!</li>
-      <li>7 prompts, 30 seconds each. All rare = the Moon!</li>
+      <li>7 prompts, 45 seconds each. All rare = the Moon!</li>
     </ol>
     <div class="chips">
       <span class="chip common">COMMON +10</span>
@@ -200,17 +201,23 @@
   </div>
 </div>
 
+<!-- Round picker -->
+<div id="roundScreen" class="hidden">
+  <h1>PICK A ROUND</h1>
+  <div id="roundButtons"></div>
+</div>
+
 <!-- End screen -->
 <div id="endScreen" class="hidden">
   <div id="endCard" class="box">
-    <h2>ROUND OVER!</h2>
+    <h2 id="endTitle">ROUND OVER!</h2>
     <p id="endHeight"></p>
     <ol id="endList"></ol>
     <div id="missedBox">
       <h3>RARE ANSWERS YOU MISSED</h3>
       <ul id="missedList"></ul>
     </div>
-    <button id="againBtn" class="pixbtn">Play again</button>
+    <button id="againBtn" class="pixbtn">Pick a round</button>
     <a class="endBack" href="../../">&lt; All games</a>
   </div>
 </div>
@@ -238,7 +245,7 @@
 const GAME_SPEC = {
   title: "Rare Answer Rocket",
   promptsPerRound: 7,
-  secondsPerPrompt: 30,
+  secondsPerPrompt: 45,
   points: { common: 10, good: 25, rare: 50 },
   tierWords: { common: "COMMON", good: "GOOD", rare: "RARE!" },
   moonPoints: 350,          // A perfect round: 7 rare answers
@@ -251,8 +258,16 @@ const GAME_SPEC = {
     { points: 100, label: "Top of Mount Everest", fact: "The tallest mountain: 8.8 km",    km: 8.8 },
     { points: 150, label: "Where jets fly",       fact: "Jets cruise about 11 km up",      km: 11 },
     { points: 200, label: "Where space begins",   fact: "Space starts 100 km up",          km: 100 },
-    { points: 275, label: "The Space Station",    fact: "It circles Earth 400 km up",      km: 400 },
+    { points: 275, label: "The Space Station",    fact: "",      km: 400 },
     { points: 350, label: "The Moon",             fact: "384,400 km away. You made it!",   km: 384400 }
+  ],
+  // The 5 rounds. Each lists its 7 prompts in order, easier ones first.
+  rounds: [
+    ["Name a dinosaur", "Name a continent", "Name a U.S. president", "Name a 3D shape", "Name a part of a plant", "Name a language", "Name a chemical element"],
+    ["Name an organ in the body", "Name a U.S. state", "Name a shape with straight sides", "Name a Greek god or goddess", "Name a title for a leader of a country", "Name a type of rock", "Name a famous explorer"],
+    ["Name an ocean", "Name a civil rights leader", "Name a type of energy", "Name a unit of measurement", "Name a country in Africa", "Name a type of cloud", "Name a Shakespeare play"],
+    ["Name a bone in the body", "Name a river", "Name a type of money from around the world", "Name a Founding Father", "Name a prime number under 50", "Name a country in South America", "Name a famous scientist"],
+    ["Name a layer of the Earth", "Name a U.S. state capital", "Name a constellation", "Name an ancient civilization", "Name a type of triangle", "Name a type of government", "Name a part of a cell"]
   ],
   messages: {
     notOnList: "Hmm, not on our list!",
@@ -569,7 +584,8 @@ const GAME_SPEC = {
 // 2. STATE: everything that changes while you play.
 // =====================================================================
 const state = {
-  deck: [],           // Prompts not used yet, shuffled
+  roundNumber: 1,     // Which round (1 to 5)
+  played: [],         // Rounds already played
   round: [],          // The 7 prompts for this round
   index: 0,           // Which prompt we are on (0 to 6)
   score: 0,
@@ -699,14 +715,13 @@ function shuffle(list) {
   return list;
 }
 
-// Pick 7 prompts. Prompts don't repeat until every prompt has been used.
-function startRound() {
-  if (state.deck.length < GAME_SPEC.promptsPerRound) {
-    const used = new Set(state.round);
-    const fresh = shuffle(GAME_SPEC.prompts.filter(function (p) { return !used.has(p); }));
-    state.deck = state.deck.concat(fresh.filter(function (p) { return state.deck.indexOf(p) < 0; }));
-  }
-  state.round = state.deck.splice(0, GAME_SPEC.promptsPerRound);
+// Load the 7 prompts for the round the host picked.
+function startRound(number) {
+  state.roundNumber = number;
+  if (state.played.indexOf(number) < 0) state.played.push(number);
+  state.round = GAME_SPEC.rounds[number - 1].map(function (text) {
+    return GAME_SPEC.prompts.find(function (p) { return p.text === text; });
+  });
   state.index = 0;
   state.score = 0;
   state.results = [];
@@ -1226,7 +1241,8 @@ function buildLabels() {
     name.textContent = m.label.toUpperCase() + " · " + m.points;
     const fact = document.createElement("span");
     fact.textContent = m.fact.toUpperCase();
-    el.appendChild(name); el.appendChild(fact);
+    el.appendChild(name);
+    if (m.fact) el.appendChild(fact);
     el.dataset.points = m.points;
     box.appendChild(el);
   });
@@ -1258,11 +1274,11 @@ function formatKm(km) {
   return Math.round(km).toLocaleString("en-US") + " KM";
 }
 function drawHud() {
+  $("roundNum").textContent = state.roundNumber;
   $("promptNum").textContent = state.index + 1;
   $("promptTotal").textContent = state.round.length;
   $("score").textContent = Math.round(view.shown);
   $("altVal").textContent = formatKm(kmAt(view.shown));
-  $("moonFill").style.width = (clamp01(view.shown / GAME_SPEC.moonPoints) * 100) + "%";
   const secs = Math.ceil(state.timeLeft);
   $("timer").textContent = secs;
   $("timer").classList.toggle("low", state.phase === "answering" && secs <= 5);
@@ -1271,7 +1287,6 @@ function drawHud() {
 // ---- Prompt box ----
 function drawPrompt() {
   const p = currentPrompt();
-  $("subject").textContent = p.subject;
   $("promptText").textContent = p.text;
   $("clockBtn").classList.toggle("hidden", state.phase !== "ready");
   $("answerForm").classList.toggle("hidden", state.phase !== "answering");
@@ -1322,6 +1337,7 @@ function drawEnd() {
   const perfect = state.score >= GAME_SPEC.moonPoints;
   $("endHeight").textContent = state.score + " POINTS. " + (perfect ? GAME_SPEC.messages.perfect : "YOUR ROCKET REACHED " + heightLabel(state.score).toUpperCase() + "!");
   view.party = perfect;
+  $("endTitle").textContent = "ROUND " + state.roundNumber + " OVER!";
   const list = $("endList"), missed = $("missedList");
   list.innerHTML = ""; missed.innerHTML = "";
   state.results.forEach(function (r) {
@@ -1351,16 +1367,37 @@ function drawAll() { drawHud(); drawPrompt(); }
 // =====================================================================
 // 5. INPUT: buttons, the answer box, and the keyboard.
 // =====================================================================
-function launchRound() {
+function launchRound(number) {
   view.party = false;
   view.launched = false;
-  startRound();
+  startRound(number);
   view.shown = 0;
   fx = [];
   showScreen("play");
 }
-$("startBtn").addEventListener("click", launchRound);
-$("againBtn").addEventListener("click", launchRound);
+function showRounds() {
+  view.party = false;
+  view.launched = false;
+  state.score = 0;
+  view.shown = 0;
+  fx = [];
+  $("pops").innerHTML = "";
+  const box = $("roundButtons");
+  box.innerHTML = "";
+  GAME_SPEC.rounds.forEach(function (r, i) {
+    const n = i + 1;
+    const b = document.createElement("button");
+    const done = state.played.indexOf(n) >= 0;
+    b.className = "pixbtn roundBtn" + (done ? " dark" : "");
+    b.textContent = "ROUND " + n;
+    if (done) { const tag = document.createElement("small"); tag.textContent = "PLAYED"; b.appendChild(tag); }
+    b.addEventListener("click", function () { launchRound(n); });
+    box.appendChild(b);
+  });
+  showScreen("rounds");
+}
+$("startBtn").addEventListener("click", showRounds);
+$("againBtn").addEventListener("click", showRounds);
 
 function pressStartClock() {
   if (state.phase !== "ready" || state.paused) return;
@@ -1411,15 +1448,16 @@ function setPaused(on) {
   $("pauseCover").classList.toggle("hidden", !on);
   if (!on && state.phase === "answering") $("answerInput").focus();
 }
-$("pauseBtn").addEventListener("click", function () { setPaused(true); });
 $("resumeBtn").addEventListener("click", function () { setPaused(false); });
 
 // Keyboard: Enter starts the clock or goes to the next prompt. Esc pauses.
 document.addEventListener("keydown", function (e) {
   if (e.repeat) return;
+  // On the round picker, keys 1 to 5 pick a round.
+  if (!$("roundScreen").classList.contains("hidden") && /^[1-5]$/.test(e.key)) { launchRound(Number(e.key)); return; }
   if (e.key === "Escape") { setPaused(!state.paused); return; }
   if (e.key !== "Enter" || e.target === $("answerInput")) return;
-  if (!$("startScreen").classList.contains("hidden")) { e.preventDefault(); launchRound(); return; }
+  if (!$("startScreen").classList.contains("hidden")) { e.preventDefault(); showRounds(); return; }
   if ($("panel").classList.contains("hidden")) return;
   if (e.target.tagName === "BUTTON") return;   // the button handles its own Enter
   if (state.phase === "ready") { e.preventDefault(); pressStartClock(); }
@@ -1433,13 +1471,13 @@ window.addEventListener("resize", resize);
 // =====================================================================
 function showScreen(name) {
   $("startScreen").classList.toggle("hidden", name !== "start");
-  $("hud").classList.toggle("hidden", name === "start");
+  $("roundScreen").classList.toggle("hidden", name !== "rounds");
+  $("hud").classList.toggle("hidden", name === "start" || name === "rounds");
   $("panel").classList.toggle("hidden", name !== "play");
   $("endScreen").classList.toggle("hidden", name !== "end");
-  $("backLink").classList.toggle("hidden", name !== "start");
+  $("backLink").classList.toggle("hidden", name !== "start" && name !== "rounds");
   $("timerBox").classList.toggle("hidden", name === "end");
   $("pauseCover").classList.add("hidden");
-  $("pauseBtn").classList.toggle("hidden", name !== "play");
   if (name === "play") {
     setFeedback("", "", "");
     drawAll();

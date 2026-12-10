@@ -2,7 +2,7 @@
 
 ## How to play
 
-The host reads a prompt and taps "Start the clock." The room shouts answers, the captain picks one, and the host types it in 30 seconds. Rarer answers push the rocket higher, and 7 rare answers reach the Moon.
+The host reads a prompt and taps "Start the clock." The room shouts answers, the captain picks one, and the host types it in 30 seconds. Rarer answers push the rocket higher, and 7 rare answers reach the Moon. Pick Round 1 to 5 before each round.
 
 ## From the plan
 
@@ -10,13 +10,13 @@ The host reads a prompt and taps "Start the clock." The room shouts answers, the
 - **One computer, whole room is one team:** One shared score. The host types every answer.
 - **One answer per prompt, like Krillion:** The first answer the game knows locks in the prompt.
 - **Captain picks the answer:** A "Captain, make the call!" reminder shows under each prompt.
-- **7 prompts per round, 30 seconds each:** Shown at the top as "Prompt 1/7" and a countdown.
+- **5 rounds of 7 prompts, 45 seconds each:** The host picks Round 1 to 5 on the round screen. Each round always has the same 7 prompts, mixed across subjects, with easier ones first. Played rounds are marked.
 - **Common 10, good 25, rare 50:** The game shows the group and the points after each answer.
 - **The game checks every answer:** All 35 prompts have full answer lists built in. It forgives small typos, plurals, and words like "river" or "the."
 - **"Hmm, not on our list!":** Shows for unknown answers. The room can try again while time is left.
 - **Nice-try answers:** Pterodactyl, Washington D.C., Roman god names, and Hercules each get a friendly message and no points. The room can try again.
 - **Milestones:** The clouds (50), Top of Mount Everest (100), Where jets fly (150), Where space begins (200), The Space Station (275), The Moon (350).
-- **35 school prompts:** Science, math, geography, history, civics, languages, and reading. Prompts don't repeat until all 35 are used, which is 5 rounds.
+- **35 school prompts:** Science, math, geography, history, civics, languages, and reading.
 
 ## Choices I made
 
@@ -25,7 +25,7 @@ The host reads a prompt and taps "Start the clock." The room shouts answers, the
 - **Rare answers after each prompt.** The game shows 3 rare answers the room could have said. The end screen lists prompts with no answer.
 - **Typo check.** If the game guesses a typo, it says "We read that as …" so the host can see what counted.
 - **Made for a laptop on a big screen.** This game is laid out for desktop, not phones. The host types with the keyboard.
-- **Keyboard shortcuts.** Enter launches the game, starts the clock, and goes to the next prompt. Esc pauses and resumes.
+- **Keyboard shortcuts.** Enter opens the round picker, starts the clock, and goes to the next prompt. Keys 1 to 5 pick a round. Esc pauses and resumes. There is no pause button on screen.
 - **Milestones in the sky.** Each milestone is a dashed line with its name, points, and a school fact. It turns gold once the rocket passes it.
 
 ## What I couldn't build
@@ -39,6 +39,6 @@ Nothing from the plan was left out.
 - **The sky darkens as you climb.** Sunny blue at the town, then deep blue, then black space with twinkling stars.
 - **Sights on the way up.** Clouds, Mount Everest rising out of the clouds, jets with white trails, satellites, the Space Station, and the Moon.
 - **Blocky pixel font** (Press Start 2P), built into the game file.
-- **Glowing scoreboard boxes** for altitude, the timer, and the score. The altitude box shows real kilometers and a bar to the Moon.
+- **Glowing scoreboard boxes** for altitude, the timer, and the score. The altitude box shows real kilometers.
 - **Big pop-up words** ("RARE! +50") with sparkles. Rare answers get the biggest burst.
 - **Fireworks** after a perfect round.
