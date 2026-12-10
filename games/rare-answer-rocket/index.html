@@ -167,7 +167,7 @@
     <div id="altVal" class="val">0 KM</div>
   </div>
   <div id="timerBox" class="box">
-    <div class="lbl">ROUND <span id="roundNum">1</span> · PROMPT <span id="promptNum">1</span> OF <span id="promptTotal">7</span></div>
+    <div class="lbl">PROMPT <span id="promptNum">1</span> OF <span id="promptTotal">7</span></div>
     <div id="timer">30</div>
   </div>
   <div id="scoreBox" class="box">
@@ -1311,7 +1311,6 @@ function formatKm(km) {
   return Math.round(km).toLocaleString("en-US") + " KM";
 }
 function drawHud() {
-  $("roundNum").textContent = state.roundNumber;
   $("promptNum").textContent = state.index + 1;
   $("promptTotal").textContent = state.round.length;
   $("score").textContent = Math.round(view.shown);
