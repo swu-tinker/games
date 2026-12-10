@@ -10,7 +10,7 @@ The host reads a prompt and taps "Start the clock." The room shouts answers, the
 - **One computer, whole room is one team:** One shared score. The host types every answer.
 - **One answer per prompt, like Krillion:** The first answer the game knows locks in the prompt.
 - **Captain picks the answer:** A "Captain, make the call!" reminder shows under each prompt.
-- **5 rounds of 7 prompts, 45 seconds each:** The host picks Round 1 to 5 on the round screen. Each round always has the same 7 prompts, mixed across subjects, with easier ones first. Played rounds are marked.
+- **5 rounds of 7 prompts, 30 seconds each:** The host picks Round 1 to 5 on the round screen. Each round always has the same 7 prompts, mixed across subjects, with easier ones first. Played rounds are marked.
 - **Common 10, good 25, rare 50:** The game shows the group and the points after each answer.
 - **The game checks every answer:** All 35 prompts have full answer lists built in. It forgives small typos, plurals, and words like "river" or "the."
 - **"Hmm, not on our list!":** Shows for unknown answers. The room can try again while time is left.
@@ -41,5 +41,6 @@ Nothing from the plan was left out.
 - **Sights on the way up.** Clouds, Mount Everest rising out of the clouds, jets with white trails, satellites, the Space Station, and the Moon.
 - **Two fonts, built into the game file.** VT323 (tall, easy-to-read letters, the same font Krillion uses) for prompts, answers, facts, and instructions. Press Start 2P (chunky arcade letters) for the title, timer, score, buttons, and pop-up words. Both are free fonts from Google Fonts.
 - **Glowing scoreboard boxes** for altitude, the timer, and the score. The altitude box shows real kilometers.
+- **Five text sizes only.** Small, medium, and large for VT323 reading text, plus one button size and one big-number size for Press Start 2P. They are set once at the top of the styles.
 - **Big pop-up words** ("RARE! +50") with sparkles. Rare answers get the biggest burst.
 - **Fireworks** after a perfect round.
