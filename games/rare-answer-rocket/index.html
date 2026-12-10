@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rare Answer Rocket</title>
 <!-- This line keeps search engines from listing the game. -->
 <meta name="robots" content="noindex">
@@ -10,149 +10,215 @@
 <script src="../../gate.js"></script>
 
 <!-- ======================= CSS ======================= -->
+<!-- This game is laid out for a laptop or desktop on a big screen. -->
 <style>
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    background: #10162a; color: #f4f6fb;
-    touch-action: manipulation;
-    -webkit-text-size-adjust: 100%;
-    overflow: hidden;
+  /* The blocky pixel font, built into this file */
+  @font-face {
+    font-family: "Press Start 2P";
+    src: url(data:font/woff2;base64,d09GMgABAAAAABJgAA0AAAAASFgAABILAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYcgzwGYACEbBEICvB00n4Lg0QAATYCJAOGdAQgBYRKB4ReG7k2IxE1HRM1iOA/JWg2xvD6obMqmE5SN4m6JErQGe1cnR7tTm21roiCRXGDph2W57zlE2hWfkyCDRZhurA4QpJZeJ7fH3Xufd9jvYGwAJrkBDcnoU4JS7aJ6zQ4wEsveVcau6YSMNkW5dRZkKLO7kl2gJ99Pu1cgBXilsXzxNXe312wJuAISuQ69LpAmygPOJGMosbv9O8fKPBxUDdsnCIs31VPLCJq8pmJK+q+O4R4UVF6lcpGGsmA+ctVGunAV3/7FmaFSTNZmPJ92eQtKF2y1Rr6/y1N6Yx01bXAVlgCUKk8KMZpgFl/5u/37Gi0sVYrvVtZ7nK74tp2Vme/ldxrAoNKh86llIYaDKq0FUKDyIWF4gAe22ycgtZjjJuJs/Vp39+v74B3YB+yQ62hxBJjrLUTa+Sy99Pd99cEAbEAQLyFMgwBkam6oK3xU+ciNfPcvhE6mZDmqLkWqDD0n1OuQAhC9KYOn4NBoU/niabLNmzGoo/+xw1ug9G9ztasWoJO56Zl61ETp6VJm7R+cvD8ZkwUIyroOEAERD5UKipJnfOhLrSmENhSWc6QqDOfQyh0tj+jiuXZ/8PnSYaaAyFm4rtroNK5XussnBuyoeJ5zoC6dKczmSccloW4oypBxUAoF5sxFQLcirAInR1MZjcgX4k1EysGSJ2M5k6neut6/27mwJd9UgEBelYHgCn+hjJAKlssT6Nb+z7hmPbscWyAorp5AYB5SJwFuA5AnyFHrMaflApHNJ7x+9UCg5cKiFNPUZr/iKRY64ru6S29YxCbarNtvi2yZbbLjsVGDlfh+VP9sQ79ByCOJUFJRyTFKnpWsDWbaXOvr/N7If+vgBkAhrjBYK4NDee34PsV+L4WIZYBuvuPvincl783AAKgATDVFSAXRr6c3JrN/3HGVa0aLTpwRps+/SqsqTWkSYca7bZt2tLsNLxYcRIkYXPIYUecwAHDhRsvUeIkSJIiTYEiJcpU9ajU66pOd6nRo8+QMQuWrFhz5MSZKzceAgQJFiJMuBix4sRL0uWybrvmNJi3bMGKK86547xUI/YMu+CeS3YUKXbTvrOq3FIozagypcq1IHN5Ir5QjHhpmDBjwe6oY45jwEMQH37CBKwTIk+GLDkqxITSok6DDk3adBkwZ8KUGQe27Ngz4s6HJy9+vG3wFS1CpCgJAiUS4W/QgElTJiDk/98A4AcAuQPyAZJ2ACkvAB6oAIABACppDAYfuDIBBwdtvWyhIRj9eiPiRtE2zhO4kUR6xplwhByIGdHEfl2lnhqraTbpW3ibCwPlFbCkAFDqFEs+ouId4rDYFIx3Rgp1JviWVtp0gLoZoOHhudAa3lXMO58l1rNuCTB3bALXXGnb/nuVbib5zIAjGHU0I+vqIX3dp0pfZIhBAJldd9NXY27Td77KTu2odNh1bNd/MmxWU60SgwDYrbYVsG5SAHPc3OnXRDqZZx5AN4/b+QP23IQU1ololz89jHe+3vpcMkt0lwM/573pXzp9PbXfizZscl0ELXO3a1UbZW84hcdS+ygg252g2kqvjynC9Zz5uT51374IQGxoIViy+r1aO2cyM1kuabuu5YAzwR0QDOVNMNfejiJ58vbRAC0ACLPuM673tXdTiQJqCKUJCSkIhFMSVoRCcGriaPVLaSFOCpqoMooEDSlcYkRUz4XwkApimZR+FhfXwZA7MYXyScHaPDaFYc9ss7gM5ZYs1QwfQMYZkEJYRVaGwLrE3ZDOqopH0WKhrKYyn5jgFnBKR8aVHwy1EDwOxPWwMKq6LAwr4eYDjbhnmEePgsSAzHtLsGN2LkSLRIgzniTDyUNzR6G8Ek9CE6wMyORehlJUVkKLRUvDhjbMGHMpCvC6v2xgNRXAwggUCRJ7PYSgTV5RpEvG1kdpwglup8CaTjp0/tZdr1688A6jRiAAYkX2jYaGI2yEUED4agQ4JpDdlCU2KgqlAuYHCKlez0mlj0QvcpGO1NK3dCvyfsXpVCbst9GllNVsQ/m0ecUNbEvtYUVwoaaijNyRgJRbfvMoDLqOhDUhD6bAXNSUZNyJX5IekmQF0UTzLC7AZFlcCQmxLmpK1rQZ1SDkaC+d0IVasLlKGNSTvKgXcxoCTsoYtZLGBXO0cUdZAhJxAg+O4C9r2GC83qogpN6xJx2xIGwwFrEk9VR+tHKBggk6U1LmwfkF1dp8yUJX3ga9eH9YtsMWX5wQqUZ21yGWFNq9ajBoEVsoSz36d5cSzFLbAJZ5HBsmU2S1hKJbU3Wc79U6Nu0xgKAelp0Z4jqLRPumclG2eKPlL+r190iKNpW7y5sA7cqgGMvWIEl+SE0N0tmH8mlGSxpVQE9Urd3YqVrA4oAp+2BKXB2A9K0eTRqj3WAoGXskoL132wA2/MvgLLOL0yqYLSBZEKCPLV8PkjVdB1SZ2IaBQd0U2Dakfm5sFl48kBeNEFPjhuqccG1xKdLMwtZahGBvKKj6sjd4NlQ2UZAigsnBtsxkmBAUrlaQNUGBWoRSctWWPDeHg9iWFt953iW8s41nKaqZgHL5RcUdtBmY0DFS28bLdxTjSGv0Ny4ptkZdtFbyxfXlBPJDC4Ka2InUcWZ417DMcPZAbTE6gjA8DIy0MWAeNVYPa4tlrhwoNDFkIcAYzAytW7JuIRhZsd7KzTSi50qCGnCvLdArficHWmmiCSHD/ERsIt1qdKQoYJHWYU6i20IBgh6JxJBmjvp7VLIwpFuZVnPEYIUCAskhO76ejxt9JGFxxlGRPKmMLhhBMW5gFMreRedqpVDNopuVpA5k2WxxghipqIfCBeIQRbeLoJs/OepnCw3rhRJpLwo3B29Qq6EQM9waX0tDbZe40xbbQ8/Qa5GCtQc+yGI3ByXFWSYyj81HTC3W1zqV4c3rHdDDtnUb32qt2mopLZvM3ZEnvGTljav/AAf3pR20pETliLUD5zAcEqZRuQ9zKv2DmWBzQez4zdVKH+VrRaAdiE1/2ETrXlpfGErt8QoFgzpPFunNUSa4VWFHgoo0idkyGesoICEQZhHswBR91la3rV3gEjWmUsVVpknJ6pmHX/KmF43M4y/mWPbQU4884NT8oSZ5LwGogx9eW6Gg7lmG/eALtL62Cp9ZUfqamgDfQ7nZ8bGexsAjpAPQHi/0A1pEaFHLboEV7d7dlF4Wbk7rt4KwRSduRJ4z0D893esysc4j7AYVAWuIKyXUddVmqQXZGi4jTAKLOSCwevool+taG4JeINVM5C9/6RKRoAwBZkHGFI/KetWPFCwGXCty3kllWldUY5t/MES0hG3Ha/tc6iFbK775b3PmP/6oxozEvPtWJK7CZJoPNvFwsXLq6RSsjK/OMOpSWGfdXTUUFhBOgAJILasEIC5mwLtlTPxoSoULOiJOa+8v6Dv5BrFchoD8fhVln2F87NH/B/mdN+WJ4DnP9UwOEZPJK3/7wNukPDMoq25+jO5DwuuANDPcW1YujJBA9wCSgw/8hen1aZwisQxxavv9nRFeeQ92LxUGPVGqmTPyNfIsbV5bpsOY5Zn7Cg7jmCvvKM055v3uQzHXQLfeJrTPa109NFJ030JNeFlVetcMGlNOVKhvhUzlCtCsKDcCRJFpo5FhHNpN3SVrrjbYoI4HLifJ0rYu4Qb3LM/gr95bjW2mvJxLSMwkrwkCVPbopYjpdwP9xOkFMwa5FkCOe25XVib8XSGvVIU5K1FfIlZ6K1l9nWjBqt8PSMTirPC+1WzipXQWgAeIBGev81ZJnSRzIe9URfVr8idW4VjoLi+ZiXaEr/9mAzAS/Epx1d5AgoU39Q0OqJTKc64NLg31Kbw++PLxlBz11UYvg93MTzlOTfCrms73QWn0HAWZlactcaDAjplYhAX1YEZdo8rBS/IHZ4oHSETVB+rHBwqhStc6AMQk5XmS6yhCfQXDgrAKDHX7EMzXxdeuOGcWDvl+QyTWUV8wt7se4jmo3csmwcjmsUUkxaa+ZH57WZEEC3kbDqgAReeRoFq6CoesJJ6pB6YvQVcBI0VeS3R9p8NLwpdzcbpV3PvfOwhKDol+mGS4O9MwFVeFDXm0AYvD7dgFnYOG3jRV9XiF4FecuOnM8CRU2vpkopbhKx7KfarCpzaTBFlfv/kfJxMN61HC6Xr3REx7WKz1hnFoxwCTW0XLpk0fPXYC1ErjyY/nY9l+Uvt5rkq6dNytY3UsitNePuss4/wnPo8xLKo75akhjLhUPAjjblOpnjfObJI5bvxrdCKY6sI/XycSypfTlSJWcI2PPdg3Xn7OwgjEJh4Y1AejzXCCNtAGaV4nk8eI9z9dXXZARXv7WVklkuvtdphJvRTe0U/xAawWvJyG+RLhGZ0ZFQvz4wgiRfMWkEFuhqeQSccJ5XPBW6YYaQv3qURhivQHhS7J91v2gf+6vPLp79wn47pD1rAckkBiNknOOtbOcYZNonH8SE14tzCdXq2skwcM4mu+UmA+hdubYq/yYFyppJZRX+l5LYV9teDdwZwji+o8AlhWkZsGcQ4YCKMIcGUs6tn8b3Vqj7pi7T67hgd/hShh7hbiYPL0FbuZrb3NaOSleDv2iNecJ0otEvBme7gEwrPYXLSXB37EQEt6DzeEeMkZzjZDR/roZl7PmFX4Hq4fu+9foRncGLo0G1y/iKBLOV/JVrvYj7o1K4r7I4mcsGHwlcXdB0BecrCv2L0r70MMFtGq82yPHwR3CGswxYG/cFaU3rrO4wfB8PP/weaL4HI+jpG83mzQTuLUxB9R14tT8IYJdK/XpC9//2S8K8KHqVj0ESnA+bUYGqY6X3E26L0SM9pa7svsLqooBnhBXsNCjeUndRMo6jx4+7VE0+hjASzwqLDJtGNnUQ4fMWQdebCuCD1XNWMCOuVaNxUhM+4zhH7IfZyPv0hisvibkEXok2mXsfeoI7UvSpznoaMuFDb06f8mAKK2w6lIRDx+F2Gcqyno9hWf5vWbX0x4JiajeI+I/7O6FU68x7ya9w7jfpykm+RvKierpLT/0+5NErUBjlaKu4vcpfux/sh5u+RCfDvt6mtKBeg497nU+xiWEy5rM8Pc99z+Oz7DlPj1MF8j3UgBCcwwsdV3p6jz34Vzb4NQN0uU0xWnpZabXKxZU0dAgauXK2RlmbNGfke9MM7qZ/jC2LKtrTNm6XcnkalivUfIprI24lDRtCxMz0vEURAh4IJlZM7rf4weA+qG0a0cn/xAGWxegACD3pvs54un8q/L9AHwuoH993c8rOp/+yvqRXiCTxEKYPDmtAJAZ43UB2QlyP7rXi+xmH7AtffY69Cf+A8Ul8e/Ac4U/SEfNxVPdx9g09ixNkUj8M3RGN/e1Y5rjgNArt1er3NCr+F9oyeSUJB4dwZSwUCXe63ZRo78IlVqTKX+RRDwgwIaJUi1qQV+rcBKOFKFwMdQQVNErndTVLzvU4zhuqY4asRNcWVzmeKpIKPibRWwWgxNiKBEfN1o3qIEqorR4WKiVUhU4aXy761rTo8Ji1T54pNEsxbDU5QYUiyIsuLLX6yQnbITHUXVV7gwGGliJJzIPom1GuuvB4tG/9Yo0+bIii5lKTbYe/4NtYWLkJiHir+AsHxToANjUzDfXhMhasNwQXx57zs0xUIH5BEi+xbgLZyPRBqSssN9lYID0FcMQSIw8QKjZUZ0dDZVnHb6wOjtgKPTjKdQaQfO1Ruu9aCDodm85ujr8QNIgTJKnLTPyyhvYyrw4uOD30sCfB045TRBQoSJOOOsc84TJUY8uIwpP3/tCy7yd1mlcROkvX0/4bnkKbjiqgDX3rrYUcVrqnQEvk+hgrwzVAfdVDfU94qBiPy9k0iGjBgzcV2MOPFi32komwf/hoZK8C8nUbIUSTqlmmTtHRu27BSy5yBNhkzp73G8PxdvLHG1YVOrNsxYsL4rIt+z+O8NQTzx6fWFr3yD1gjb8rGjdw/ebURJuHQhiORjosWNBzUaqMV6ZgpDyNwxZM26XTNmzZm3EwrHrSIl4oS6UBPvJwswnDhU89QTGoLESTzFKE7LU6xIiWzuXtAMvSQKI6XuuaGMtlvuuln9r0HXdUyWb9ruhCy7+LEb1zRIjFb0m6WapAeP0slL4P+AdTi6pEmqsbXJbM/BtTy3bt20a8fmEN5Rqw//PeH1K/5x23Oq8rId2wcRFUqN1gYA) format("woff2");
   }
-  #app { height: 100dvh; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }
-  .screen { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  :root {
+    --cyan: #5DCAA5; --cyan-light: #9FE1CB; --gold: #FFCF4A;
+    --panel: rgba(3, 16, 32, 0.9);
+    --common: #ECEFF5; --good: #7FD0FF; --rare: #FFCF4A; --miss: #FF9C9C;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07070f; }
+  body { font-family: "Press Start 2P", monospace; color: #E8F1FF; }
   .hidden { display: none !important; }
-  .back { color: #b9c3dd; text-decoration: none; font-size: 15px; padding: 12px 14px; display: inline-block; }
-  button { font: inherit; cursor: pointer; border: none; border-radius: 12px; min-height: 48px; padding: 0 18px; }
-  .big { background: #ffcf4a; color: #2a1d00; font-size: clamp(18px, 3vw, 26px); font-weight: 700; min-height: 60px; width: 100%; }
-  .quiet { background: #2b3558; color: #f4f6fb; }
 
-  /* Start and end screens */
-  .center { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 22px 28px; gap: 14px; overflow-y: auto; }
-  h1 { font-size: clamp(30px, 6vw, 52px); margin: 0; text-align: center; }
-  .howto { font-size: clamp(17px, 2.6vw, 22px); line-height: 1.45; color: #d6dcef; margin: 0; }
-  .howto li { margin-bottom: 6px; }
-  .points-key { font-size: clamp(16px, 2.4vw, 20px); text-align: center; color: #d6dcef; margin: 0; }
+  /* The pixel world fills the whole window */
+  #world { position: fixed; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; z-index: 0; }
 
-  /* Top bar */
-  .hud { display: flex; align-items: center; gap: 10px; padding: 8px 12px; font-size: clamp(15px, 2.4vw, 20px); }
-  .hud .grow { flex: 1; }
-  #timer { font-size: clamp(22px, 4vw, 34px); font-weight: 700; min-width: 64px; text-align: center; }
-  #timer.low { color: #ff8a8a; }
-  #pauseBtn { background: #2b3558; color: #fff; min-width: 48px; }
+  /* Glowing boxes, like an old arcade scoreboard */
+  .box {
+    background: var(--panel);
+    border: 3px solid var(--cyan);
+    box-shadow: 0 0 0 3px #04261F, 0 0 24px rgba(93, 202, 165, 0.45), inset 0 0 18px rgba(93, 202, 165, 0.14);
+  }
+  .lbl { font-size: 11px; letter-spacing: 2px; color: var(--cyan-light); }
 
-  /* The sky where the rocket climbs */
-  #sky { position: relative; flex: 1; min-height: 160px; margin: 0 12px; border-radius: 14px; overflow: hidden; transition: background-color 1s; }
-  .mark { position: absolute; left: 0; right: 0; border-top: 2px dashed rgba(255,255,255,0.45); }
-  .mark span { position: absolute; right: 8px; top: -11px; font-size: clamp(12px, 2vw, 16px); background: rgba(0,0,0,0.45); color: #fff; padding: 1px 8px; border-radius: 8px; white-space: nowrap; }
-  .mark.reached { border-top-style: solid; border-top-color: #ffcf4a; }
-  #ground { position: absolute; left: 0; right: 0; bottom: 0; height: 10%; background: #f2f4f8; color: #33405f; font-size: clamp(12px, 2vw, 16px); display: flex; align-items: center; padding-left: 10px; font-weight: 600; }
-  #rocket { position: absolute; left: 22%; font-size: clamp(34px, 7vw, 60px); line-height: 1; transform: translate(-50%, 0) rotate(-45deg); transition: bottom 1.2s cubic-bezier(.2,.9,.3,1.1); }
+  /* Scoreboard across the top */
+  #hud { position: fixed; top: 18px; left: 24px; right: 24px; display: flex; align-items: flex-start; gap: 18px; z-index: 3; }
+  #hud .box { padding: 14px 18px; }
+  .val { margin-top: 10px; font-size: 22px; color: var(--cyan); text-shadow: 0 0 10px rgba(93, 202, 165, 0.8); }
+  #altBox { min-width: 250px; }
+  .bar { margin-top: 12px; height: 12px; border: 2px solid var(--cyan-light); background: #021018; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); box-shadow: 0 0 8px var(--gold); transition: width 0.3s; }
+  .barlbl { margin-top: 6px; font-size: 9px; color: var(--cyan-light); }
+  #timerBox { margin: 0 auto; text-align: center; min-width: 210px; }
+  #timer { margin-top: 10px; font-size: 42px; color: #FFFFFF; text-shadow: 0 0 12px rgba(255, 255, 255, 0.6); }
+  #timer.low { color: #FF6B6B; text-shadow: 0 0 14px #FF6B6B; animation: blink 0.5s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0.35; } }
+  #scoreBox { min-width: 170px; text-align: right; }
+  #score { font-size: 30px; color: var(--gold); text-shadow: 0 0 12px rgba(255, 207, 74, 0.8); }
+  #pauseBtn { align-self: stretch; }
 
-  /* Bottom panel with the prompt and answer box */
-  #panel { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
-  #subject { font-size: clamp(13px, 2vw, 16px); color: #9fb0d8; text-transform: uppercase; letter-spacing: 1px; }
-  #promptText { font-size: clamp(24px, 5vw, 44px); margin: 0; line-height: 1.15; }
-  #captain { margin: 0; color: #ffcf4a; font-size: clamp(15px, 2.4vw, 20px); }
-  #answerForm { display: flex; gap: 8px; }
-  #answerInput { flex: 1; min-width: 0; font-size: clamp(18px, 3vw, 26px); padding: 10px 12px; border-radius: 12px; border: 2px solid #44507a; background: #0b1020; color: #fff; min-height: 54px; }
-  #lockBtn { background: #5fd38d; color: #08311a; font-weight: 700; font-size: clamp(16px, 2.6vw, 22px); }
-  #feedback { min-height: 1.4em; font-size: clamp(18px, 3.2vw, 28px); font-weight: 700; }
-  #feedback.common { color: #dfe6f5; }
-  #feedback.good { color: #7fd0ff; }
-  #feedback.rare { color: #ffcf4a; }
-  #feedback.miss { color: #ffb0b0; font-weight: 600; }
-  #feedbackSub { font-size: clamp(14px, 2.2vw, 18px); color: #b9c3dd; margin: -4px 0 0; min-height: 1em; }
-  #couldHave { font-size: clamp(15px, 2.4vw, 20px); color: #d6dcef; margin: 0; }
+  /* Pixel buttons */
+  .pixbtn {
+    font-family: inherit; font-size: 18px; text-transform: uppercase; cursor: pointer;
+    color: #3A2600; background: var(--gold); border: 0; border-radius: 0; padding: 16px 22px;
+    box-shadow: inset -4px -4px 0 #C98A00, inset 4px 4px 0 #FFF0B8, 0 0 0 3px #1A1000;
+  }
+  .pixbtn:hover { filter: brightness(1.08); }
+  .pixbtn:active { transform: translateY(2px); }
+  .pixbtn small { font-size: 10px; opacity: 0.7; margin-left: 10px; }
+  .pixbtn.green { color: #062B16; background: #5FD38D; box-shadow: inset -4px -4px 0 #2E9A5A, inset 4px 4px 0 #B9F5D0, 0 0 0 3px #06170D; }
+  .pixbtn.dark { color: #E8F1FF; background: #22304F; font-size: 16px; padding: 12px 16px; box-shadow: inset -3px -3px 0 #121B30, inset 3px 3px 0 #3C4F7A, 0 0 0 3px #050A14; }
 
-  /* Pause cover */
-  #pauseCover { position: absolute; inset: 0; background: rgba(8,12,24,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-size: 32px; font-weight: 700; z-index: 5; }
-  #pauseCover button { width: 220px; }
+  /* Prompt box at the bottom */
+  #panel { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(880px, 64vw); padding: 20px 24px; z-index: 3; display: flex; flex-direction: column; gap: 14px; }
+  .row1 { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }
+  #subject { color: var(--cyan-light); letter-spacing: 2px; text-transform: uppercase; }
+  #captain { color: var(--gold); }
+  #promptText { margin: 0; font-size: clamp(20px, 2.1vw, 32px); line-height: 1.5; color: #FFFFFF; font-weight: normal; }
+  #answerForm { display: flex; gap: 12px; }
+  #answerInput { flex: 1; min-width: 0; font-family: inherit; font-size: 20px; padding: 14px; color: #FFFFFF; background: #020A14; border: 3px solid var(--cyan-light); border-radius: 0; outline: none; }
+  #answerInput:focus { box-shadow: 0 0 16px rgba(159, 225, 203, 0.6); }
+  #feedback { font-size: 20px; line-height: 1.5; min-height: 1.5em; }
+  #feedback:empty { display: none; }
+  #feedback.common { color: var(--common); }
+  #feedback.good { color: var(--good); text-shadow: 0 0 10px rgba(127, 208, 255, 0.7); }
+  #feedback.rare { color: var(--rare); text-shadow: 0 0 12px rgba(255, 207, 74, 0.8); }
+  #feedback.miss { color: var(--miss); font-size: 16px; }
+  #feedbackSub, #couldHave { margin: 0; font-size: 12px; line-height: 1.8; color: #C9D6EE; }
+  #feedbackSub:empty, #couldHave:empty { display: none; }
+  #couldHave b { color: var(--rare); font-weight: normal; }
 
-  /* End screen list */
-  #endList { margin: 0; padding-left: 22px; font-size: clamp(15px, 2.4vw, 19px); line-height: 1.45; }
-  #endList li { margin-bottom: 6px; }
-  .tag { font-weight: 700; }
-  .tag.rare { color: #ffcf4a; } .tag.good { color: #7fd0ff; } .tag.common { color: #dfe6f5; } .tag.none { color: #ffb0b0; }
-  #endScore { font-size: clamp(26px, 5vw, 40px); text-align: center; margin: 0; font-weight: 700; }
-  #endHeight { font-size: clamp(18px, 3vw, 24px); text-align: center; margin: 0; color: #ffcf4a; }
-  h3 { margin: 6px 0 0; font-size: clamp(17px, 2.6vw, 21px); }
-  #missedList { margin: 0; padding-left: 22px; font-size: clamp(14px, 2.2vw, 18px); color: #d6dcef; line-height: 1.45; }
+  /* Milestone names on the left side of the sky */
+  .mlabel { position: fixed; left: 22px; z-index: 1; pointer-events: none; transform: translateY(-100%);
+    max-width: max(180px, calc((100vw - min(880px, 64vw)) / 2 - 44px)); }
+  .mlabel b { display: block; font-size: 13px; line-height: 1.5; font-weight: normal; color: #FFFFFF; text-shadow: 2px 2px 0 #000, 0 0 8px rgba(0, 0, 0, 0.6); }
+  .mlabel span { display: block; margin-top: 6px; font-size: 10px; line-height: 1.6; color: #E8F1FF; text-shadow: 2px 2px 0 #000; }
+  .mlabel.reached b { color: var(--gold); }
+
+  /* Big words that pop up next to the rocket */
+  .pop { position: fixed; left: 50%; z-index: 2; pointer-events: none; white-space: nowrap; font-size: 34px;
+    text-shadow: 0 0 14px currentColor, 4px 4px 0 #000; animation: popUp 1.9s ease-out forwards; }
+  .pop.common { color: var(--common); font-size: 26px; }
+  .pop.good { color: var(--good); }
+  .pop.rare { color: var(--rare); font-size: 44px; }
+  .pop.miss { color: var(--miss); font-size: 26px; }
+  @keyframes popUp {
+    0% { opacity: 0; transform: translate(-50%, 24px) scale(0.5); }
+    14% { opacity: 1; transform: translate(-50%, 0) scale(1.2); }
+    28% { transform: translate(-50%, -8px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -110px) scale(1); }
+  }
+
+  /* Start, end, and pause screens */
+  .back { position: fixed; top: 16px; left: 18px; z-index: 6; padding: 10px 12px; font-size: 12px; color: #FFFFFF; text-decoration: none; background: rgba(0, 0, 0, 0.45); text-shadow: 2px 2px 0 #000; }
+  #startScreen { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 7vh 0 5vh; }
+  .startBottom { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  h1 { margin: 0; text-align: center; font-size: clamp(30px, 4.4vw, 66px); line-height: 1.35; font-weight: normal; color: var(--gold);
+    text-shadow: 4px 4px 0 #7A3B00, 8px 8px 0 rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 207, 74, 0.5); }
+  .howto { padding: 18px 24px; width: min(860px, 80vw); }
+  .howto ol { margin: 0; padding-left: 28px; font-size: 13px; line-height: 2; }
+  .chips { margin-top: 16px; text-align: center; }
+  .chip { display: inline-block; margin: 4px 6px; padding: 8px 10px; font-size: 12px; border: 2px solid currentColor; }
+  .chip.common { color: var(--common); } .chip.good { color: var(--good); } .chip.rare { color: var(--rare); }
+  #startBtn { font-size: 26px; padding: 22px 46px; }
+  #endScreen { position: fixed; z-index: 5; right: 3vw; top: 140px; bottom: 4vh; width: min(640px, 44vw); display: flex; flex-direction: column; }
+  #endCard { padding: 24px 26px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  #endCard h2 { margin: 0; font-size: 26px; font-weight: normal; color: #FFFFFF; }
+  #endHeight { margin: 0; font-size: 15px; line-height: 1.7; color: var(--gold); text-shadow: 0 0 10px rgba(255, 207, 74, 0.6); }
+  #endList, #missedList { margin: 0; padding-left: 26px; font-size: 11px; line-height: 2.1; }
+  #missedList { color: #C9D6EE; }
+  #endCard h3 { margin: 6px 0 0; font-size: 13px; font-weight: normal; color: var(--cyan-light); }
+  .tag.common { color: var(--common); } .tag.good { color: var(--good); } .tag.rare { color: var(--rare); } .tag.none { color: var(--miss); }
+  .endBack { align-self: center; font-size: 12px; color: var(--cyan-light); }
+  #pauseCover { position: fixed; inset: 0; z-index: 7; background: rgba(2, 6, 14, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; font-size: 44px; color: #FFFFFF; }
+
+  /* Smaller windows */
+  @media (max-width: 900px) {
+    #panel { width: 94vw; }
+    #endScreen { left: 3vw; width: auto; }
+    #altBox { min-width: 0; }
+    .mlabel span { display: none; }
+  }
 </style>
 </head>
 <body>
 
 <!-- ======================= HTML ======================= -->
-<div id="app">
+<canvas id="world"></canvas>
+<div id="labels"></div>
+<div id="pops"></div>
+<a id="backLink" class="back" href="../../">&lt; All games</a>
 
-  <!-- Start screen -->
-  <section id="startScreen" class="screen">
-    <a class="back" href="../../">← All games</a>
-    <div class="center">
-      <h1>🚀 Rare Answer Rocket</h1>
-      <ol class="howto">
-        <li>The room shouts answers. The captain picks <b>one</b>, and the host types it.</li>
-        <li>Common answers nudge the rocket up. Rare answers blast it high.</li>
-        <li>7 prompts, 30 seconds each. Get all rare answers to reach the Moon!</li>
-      </ol>
-      <p class="points-key">Common = 10 · Good = 25 · Rare = 50</p>
-      <button id="startBtn" class="big">Start</button>
-    </div>
-  </section>
+<!-- Scoreboard -->
+<div id="hud" class="hidden">
+  <div id="altBox" class="box">
+    <div class="lbl">ALTITUDE</div>
+    <div id="altVal" class="val">0 KM</div>
+    <div class="bar"><i id="moonFill"></i></div>
+    <div class="barlbl">TO THE MOON</div>
+  </div>
+  <div id="timerBox" class="box">
+    <div class="lbl">PROMPT <span id="promptNum">1</span> OF <span id="promptTotal">7</span></div>
+    <div id="timer">30</div>
+  </div>
+  <div id="scoreBox" class="box">
+    <div class="lbl">SCORE</div>
+    <div id="score" class="val">0</div>
+  </div>
+  <button id="pauseBtn" class="pixbtn dark" aria-label="Pause">II</button>
+</div>
 
-  <!-- Play screen -->
-  <section id="playScreen" class="screen hidden" style="position:relative">
-    <div class="hud">
-      <div>Prompt <b id="promptNum">1</b>/<span id="promptTotal">7</span></div>
-      <div class="grow"></div>
-      <div id="timer" aria-label="Seconds left">30</div>
-      <div class="grow"></div>
-      <div>Score <b id="score">0</b></div>
-      <button id="pauseBtn" aria-label="Pause">⏸</button>
-    </div>
+<!-- Prompt box -->
+<div id="panel" class="box hidden">
+  <div class="row1"><span id="subject"></span><span id="captain">CAPTAIN, MAKE THE CALL!</span></div>
+  <h2 id="promptText"></h2>
+  <button id="clockBtn" class="pixbtn">Start the clock<small>ENTER</small></button>
+  <form id="answerForm" class="hidden" autocomplete="off">
+    <input id="answerInput" type="text" placeholder="Type the answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button id="lockBtn" class="pixbtn green" type="submit">Lock it in</button>
+  </form>
+  <div id="feedback"></div>
+  <p id="feedbackSub"></p>
+  <p id="couldHave"></p>
+  <button id="nextBtn" class="pixbtn hidden">Next prompt<small>ENTER</small></button>
+</div>
 
-    <div id="sky">
-      <div id="ground">Snowy town</div>
-      <div id="rocket" aria-hidden="true">🚀</div>
+<!-- Start screen -->
+<div id="startScreen">
+  <h1>RARE ANSWER<br>ROCKET</h1>
+  <div class="startBottom">
+  <div class="howto box">
+    <ol>
+      <li>The room shouts answers. The captain picks ONE.</li>
+      <li>Common answers nudge the rocket. Rare ones blast it high!</li>
+      <li>7 prompts, 30 seconds each. All rare = the Moon!</li>
+    </ol>
+    <div class="chips">
+      <span class="chip common">COMMON +10</span>
+      <span class="chip good">GOOD +25</span>
+      <span class="chip rare">RARE +50</span>
     </div>
+  </div>
+  <button id="startBtn" class="pixbtn">Launch!</button>
+  </div>
+</div>
 
-    <div id="panel">
-      <div id="subject"></div>
-      <h2 id="promptText"></h2>
-      <p id="captain">Captain, make the call!</p>
-      <button id="clockBtn" class="big">Start the clock</button>
-      <form id="answerForm" class="hidden" autocomplete="off">
-        <input id="answerInput" type="text" placeholder="Type the answer…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
-        <button id="lockBtn" type="submit">Lock it in</button>
-      </form>
-      <div id="feedback"></div>
-      <p id="feedbackSub"></p>
-      <p id="couldHave"></p>
-      <button id="nextBtn" class="big hidden">Next prompt</button>
+<!-- End screen -->
+<div id="endScreen" class="hidden">
+  <div id="endCard" class="box">
+    <h2>ROUND OVER!</h2>
+    <p id="endHeight"></p>
+    <ol id="endList"></ol>
+    <div id="missedBox">
+      <h3>RARE ANSWERS YOU MISSED</h3>
+      <ul id="missedList"></ul>
     </div>
+    <button id="againBtn" class="pixbtn">Play again</button>
+    <a class="endBack" href="../../">&lt; All games</a>
+  </div>
+</div>
 
-    <div id="pauseCover" class="hidden">
-      Paused
-      <button id="resumeBtn" class="big">Resume</button>
-    </div>
-  </section>
-
-  <!-- End screen -->
-  <section id="endScreen" class="screen hidden">
-    <a class="back" href="../../">← All games</a>
-    <div class="center" style="justify-content:flex-start">
-      <h1>Round over!</h1>
-      <p id="endScore"></p>
-      <p id="endHeight"></p>
-      <ol id="endList"></ol>
-      <div id="missedBox">
-        <h3>Prompts with no answer</h3>
-        <ul id="missedList"></ul>
-      </div>
-      <button id="againBtn" class="big">Play again</button>
-    </div>
-  </section>
+<!-- Pause cover -->
+<div id="pauseCover" class="hidden">
+  PAUSED
+  <button id="resumeBtn" class="pixbtn">Resume<small>ESC</small></button>
 </div>
 
 <!-- ======================= JAVASCRIPT ======================= -->
@@ -168,6 +234,7 @@
 //     "Nile River".
 //   - "nice" answers are close calls. They show a message and give
 //     no points. The room can try again.
+//   - "people: true" means the answers are people's names.
 const GAME_SPEC = {
   title: "Rare Answer Rocket",
   promptsPerRound: 7,
@@ -176,24 +243,24 @@ const GAME_SPEC = {
   tierWords: { common: "COMMON", good: "GOOD", rare: "RARE!" },
   moonPoints: 350,          // A perfect round: 7 rare answers
   couldHaveCount: 3,        // Rare answers shown after each prompt
+  // Each milestone: the points to reach it, its name, a school fact,
+  // and the real height in kilometers (for the altitude box).
+  groundLabel: "the snowy town",
   milestones: [
-    { points: 50,  label: "The clouds" },
-    { points: 100, label: "Top of Mount Everest" },
-    { points: 150, label: "Where jets fly" },
-    { points: 200, label: "Where space begins" },
-    { points: 275, label: "The Space Station" },
-    { points: 350, label: "The Moon 🌕" }
+    { points: 50,  label: "The clouds",           fact: "Most clouds float about 2 km up", km: 2 },
+    { points: 100, label: "Top of Mount Everest", fact: "The tallest mountain: 8.8 km",    km: 8.8 },
+    { points: 150, label: "Where jets fly",       fact: "Jets cruise about 11 km up",      km: 11 },
+    { points: 200, label: "Where space begins",   fact: "Space starts 100 km up",          km: 100 },
+    { points: 275, label: "The Space Station",    fact: "It circles Earth 400 km up",      km: 400 },
+    { points: 350, label: "The Moon",             fact: "384,400 km away. You made it!",   km: 384400 }
   ],
-  groundLabel: "Snowy town",
-  // Sky colors from the ground (sunny) to the Moon (dark space)
-  skyColors: ["#85B7EB", "#378ADD", "#185FA5", "#0C447C", "#042C53", "#26215C", "#0b0b14"],
   messages: {
     notOnList: "Hmm, not on our list!",
     tryAgain: "Try another answer before time runs out.",
     timeUp: "Time's up! No points this time.",
     empty: "Type an answer first.",
     readAs: "We read that as",
-    perfect: "PERFECT ROUND! You reached the Moon! 🌕"
+    perfect: "PERFECT ROUND! YOU REACHED THE MOON!"
   },
 
   prompts: [
@@ -705,61 +772,503 @@ function heightLabel(score) {
   return label;
 }
 
+
 // =====================================================================
-// 4. DRAWING: shows the state on screen. Nothing here changes the rules.
+// 4. DRAWING: the pixel world and the screens. Nothing here changes
+//    the rules.
 // =====================================================================
 const $ = function (id) { return document.getElementById(id); };
 
-// Height on the sky panel, as a percent from the bottom.
-function heightPercent(points) {
-  const frac = Math.max(0, Math.min(1, points / GAME_SPEC.moonPoints));
-  return 11 + frac * 80;
+// ---- Look settings: colors and sizes for the pixel art ----
+const LOOK = {
+  moonAlt: 1500,            // How tall the world is, in big pixels
+  rocketFromTop: 0.6,       // The rocket sits 60% of the way down the screen
+  skyColors: ["#9CCFF2", "#6FB4EA", "#3F8FDB", "#1E66B0", "#0E4683", "#082B57", "#16133A", "#08080F"],
+  houseColors: ["#B4472A", "#2A6FB8", "#3B7D23", "#6A57C9", "#C98A1E", "#A8324E"],
+  lightColors: ["#FF5A5A", "#7BE06B", "#FFD34D", "#6FC3FF", "#FF8AD0"],
+  snow: "#F4F7FB", snowShade: "#D5DFEA"
+};
+
+// The rocket, drawn as a grid. Each letter is one color.
+const ROCKET = [
+  ".....R.....",
+  "....RRR....",
+  "....RRR....",
+  "...RRRRr...",
+  "...WWWWS...",
+  "..WWWWWWS..",
+  "..WWBBBWS..",
+  "..WBBLBBS..",
+  "..WBBBBBS..",
+  "..WWBBBWS..",
+  "..WWWWWWS..",
+  "..RRRRRRr..",
+  "..WWWWWWS..",
+  "..RRRRRRr..",
+  "..WWWWWWS..",
+  ".GWWWWWWSG.",
+  "GGWWWWWWSGg",
+  "GGGRRRRrGGg",
+  "GG.DDDDD.Gg",
+  "G...DDD...g"
+];
+const ROCKET_SCALE = 2;   // Each grid square is drawn 2 by 2
+const ROCKET_COLORS = { R: "#E8413F", r: "#B32B2B", W: "#F6F7FA", S: "#C9CED9", B: "#2C6FC0", L: "#9FD3FF", G: "#2F8F3A", g: "#1F6328", D: "#4A4F5C" };
+
+const cvs = $("world");
+const ctx = cvs.getContext("2d");
+let P = 3, W = 400, H = 260;   // P = screen pixels per big pixel. W and H = canvas size in big pixels.
+const view = { shown: 0, time: 0, launched: false, party: false, lastFrame: 0 };
+let fx = [], flakes = [], stars = [], clouds = [], town = [];
+
+// A random number maker that gives the same numbers every time,
+// so the town looks the same after the window is resized.
+function seeded(seed) {
+  return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 }
 
-// Blend between the sky colors as the rocket climbs.
-function skyColor(points) {
-  const c = GAME_SPEC.skyColors;
-  const t = Math.max(0, Math.min(1, points / GAME_SPEC.moonPoints)) * (c.length - 1);
+function resize() {
+  P = Math.max(2, Math.round(window.innerHeight / 250));
+  W = Math.ceil(window.innerWidth / P);
+  H = Math.ceil(window.innerHeight / P);
+  cvs.width = W; cvs.height = H;
+  cvs.style.width = (W * P) + "px";
+  cvs.style.height = (H * P) + "px";
+  ctx.imageSmoothingEnabled = false;
+  buildScenery();
+}
+
+function buildScenery() {
+  // Houses and trees, leaving room in the middle for the launch pad
+  let r = seeded(7);
+  town = [];
+  const padLeft = W / 2 - 40, padRight = W / 2 + 46;
+  let x = 2;
+  while (x < W) {
+    if (x + 44 > padLeft && x < padRight) { x = padRight; continue; }
+    if (r() < 0.32) {
+      town.push({ kind: "tree", x: x, h: 18 + Math.floor(r() * 14), seed: Math.floor(r() * 1000) });
+      x += 14 + Math.floor(r() * 6);
+    } else {
+      const w = 26 + Math.floor(r() * 14);
+      town.push({ kind: "house", x: x, w: w, h: 15 + Math.floor(r() * 11), color: LOOK.houseColors[Math.floor(r() * LOOK.houseColors.length)], chimney: r() < 0.5 });
+      x += w + 6 + Math.floor(r() * 6);
+    }
+  }
+  // Clouds near the 50-point mark
+  r = seeded(3);
+  clouds = [];
+  for (let i = 0; i < 12; i++) clouds.push({ x: r() * (W + 80), alt: 120 + i * 20 + r() * 18, big: r() < 0.4, speed: 2 + r() * 5 });
+  // Stars
+  r = seeded(5);
+  stars = [];
+  const count = Math.floor(W * H / 90);
+  for (let i = 0; i < count; i++) stars.push({ x: Math.floor(r() * W), y: Math.floor(r() * H * 2), twinkle: r() < 0.15, gold: r() < 0.15 });
+  // Falling snow
+  r = seeded(9);
+  flakes = [];
+  for (let i = 0; i < 90; i++) flakes.push({ x: r() * W, y: r() * H, speed: 6 + r() * 10, size: r() < 0.25 ? 2 : 1 });
+}
+
+// ---- Small drawing helpers ----
+function rect(x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
+function disc(cx, cy, rad, color) {
+  ctx.fillStyle = color;
+  for (let dy = -rad; dy <= rad; dy++) {
+    const dx = Math.floor(Math.sqrt(rad * rad - dy * dy));
+    ctx.fillRect(Math.round(cx - dx), Math.round(cy + dy), dx * 2 + 1, 1);
+  }
+}
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function mixColor(a, b, t) {
+  const A = [1, 3, 5].map(function (i) { return parseInt(a.substr(i, 2), 16); });
+  const B = [1, 3, 5].map(function (i) { return parseInt(b.substr(i, 2), 16); });
+  return "rgb(" + A.map(function (v, k) { return Math.round(v + (B[k] - v) * t); }).join(",") + ")";
+}
+
+// Points -> height in the pixel world
+function altOf(points) { return clamp01(points / GAME_SPEC.moonPoints) * LOOK.moonAlt; }
+// Height in the world -> row on the screen. The camera follows the rocket.
+function screenY(alt) { return Math.round(H * LOOK.rocketFromTop) - (alt - altOf(view.shown)); }
+function camAlt() { return altOf(view.shown); }
+
+// ---- The sky gets darker as the rocket climbs ----
+function skyAt(alt) {
+  const c = LOOK.skyColors;
+  const t = clamp01(alt / (LOOK.moonAlt * 0.92)) * (c.length - 1);
   const i = Math.min(c.length - 2, Math.floor(t));
-  const f = t - i;
-  const a = hexToRgb(c[i]), b = hexToRgb(c[i + 1]);
-  return "rgb(" + a.map(function (v, k) { return Math.round(v + (b[k] - v) * f); }).join(",") + ")";
+  return mixColor(c[i], c[i + 1], t - i);
 }
-function hexToRgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
-
-function buildSky() {
-  const sky = $("sky");
-  sky.querySelectorAll(".mark").forEach(function (el) { el.remove(); });
-  GAME_SPEC.milestones.forEach(function (m) {
-    const line = document.createElement("div");
-    line.className = "mark";
-    line.dataset.points = m.points;
-    line.style.bottom = heightPercent(m.points) + "%";
-    const tag = document.createElement("span");
-    tag.textContent = m.label + " · " + m.points;
-    line.appendChild(tag);
-    sky.appendChild(line);
-  });
-  $("ground").textContent = GAME_SPEC.groundLabel;
-}
-
 function drawSky() {
-  $("sky").style.backgroundColor = skyColor(state.score);
-  $("rocket").style.bottom = "calc(" + heightPercent(state.score) + "% - 0.2em)";
-  document.querySelectorAll(".mark").forEach(function (el) {
-    el.classList.toggle("reached", state.score >= Number(el.dataset.points));
+  const base = Math.round(H * LOOK.rocketFromTop), cam = camAlt();
+  for (let y = 0; y < H; y += 2) {
+    const alt = cam + (base - y);
+    rect(0, y, W, 2, skyAt(Math.floor(alt / 8) * 8));   // stepped bands for a retro look
+  }
+}
+
+function drawStars() {
+  const a = clamp01((camAlt() - 620) / 380);
+  if (a <= 0) return;
+  ctx.globalAlpha = a;
+  const shift = camAlt() * 0.25;
+  stars.forEach(function (s, i) {
+    const y = (s.y + shift) % (H * 2);
+    if (y >= H) return;
+    const color = s.gold ? "#FFE08A" : "#FFFFFF";
+    if (s.twinkle && Math.sin(view.time * 3 + i) > 0.5) {
+      rect(s.x - 1, y, 3, 1, color); rect(s.x, y - 1, 1, 3, color);
+    } else rect(s.x, y, 1, 1, color);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawSun() {
+  const a = clamp01(1 - camAlt() / 420);
+  if (a <= 0) return;
+  const x = W * 0.8, y = H * 0.17 + camAlt() * 0.18;
+  ctx.globalAlpha = a * 0.35; disc(x, y, 20, "#FFE9A6");
+  ctx.globalAlpha = a;
+  disc(x, y, 14, "#FFD54F"); disc(x - 3, y - 3, 8, "#FFE88A");
+  for (let k = 0; k < 8; k++) {   // twinkling rays
+    const ang = k * Math.PI / 4 + view.time * 0.3, len = 4 + (k % 2) * 2;
+    for (let s = 0; s < len; s++) rect(x + Math.cos(ang) * (18 + s), y + Math.sin(ang) * (18 + s), 1, 1, "#FFD54F");
+  }
+  ctx.globalAlpha = 1;
+}
+
+// Mount Everest, with its peak at the 100-point mark
+function drawMountains() {
+  const ground = screenY(0);
+  // a smaller mountain behind
+  const top = altOf(100), base = top - 160;
+  drawPeak(W * 0.93, base, top - 50, 80, "#8C97A8", "#77829A", "#E9EEF5", "#C8D3E2", false);
+  drawPeak(W * 0.8, base, top, 105, "#7E8794", "#5F6672", LOOK.snow, LOOK.snowShade, true);
+  for (let k = 0; k < 9; k++) drawCloud(W * 0.62 + k * 26 - (k % 2) * 8, screenY(base + 8 + (k % 3) * 3), true);
+  // gentle snowy hills behind the town
+  for (let x = 0; x < W; x++) {
+    const h = 10 + Math.round(6 * Math.sin(x / 23) + 4 * Math.sin(x / 9 + 1));
+    rect(x, ground - h, 1, h, "#DCE6F2");
+  }
+}
+function drawPeak(cx, base, peak, halfBase, rockL, rockR, snowL, snowR, flag) {
+  for (let a = base; a < peak; a += 1) {
+    const y = screenY(a);
+    if (y < -2 || y > H + 2) continue;
+    const half = Math.round((peak - a) / (peak - base) * halfBase + Math.sin(a * 0.35) * 2);
+    const snowy = a > peak - (peak - base) * 0.4;
+    rect(cx - half, y, half, 1, snowy ? snowL : rockL);
+    rect(cx, y, half + 1, 1, snowy ? snowR : rockR);
+  }
+  if (flag) {
+    const y = screenY(peak);
+    rect(cx, y - 9, 1, 9, "#3A2A1A");
+    rect(cx + 1, y - 9, 6, 4, "#E8413F");
+  }
+}
+
+function drawCloud(x, y, big) {
+  const s = big ? 2 : 1;
+  const parts = [[0, 4, 30, 6], [4, 1, 12, 4], [12, -2, 12, 6], [20, 1, 8, 4]];
+  parts.forEach(function (p) { rect(x + p[0] * s, y + p[1] * s, p[2] * s, p[3] * s, "#FFFFFF"); });
+  rect(x + 2 * s, y + 9 * s, 26 * s, 1 * s, "#DCE6F2");
+}
+function drawClouds() {
+  clouds.forEach(function (c) {
+    const y = screenY(c.alt);
+    if (y < -30 || y > H + 10) return;
+    const x = ((c.x + view.time * c.speed) % (W + 80)) - 70;
+    drawCloud(x, y, c.big);
   });
 }
 
+// The snowy holiday town at the bottom of the world
+function drawTown() {
+  const g = screenY(0);
+  if (g - 60 > H) return;
+  const t = Math.floor(view.time * 3);
+  town.forEach(function (b, n) {
+    if (b.kind === "house") drawHouse(b, g, t, n);
+    else drawTree(b, g);
+  });
+  drawLaunchPad(g);
+  drawSnowman(W / 2 + 30, g);
+  rect(0, g, W, H - g + 2, LOOK.snow);
+  rect(0, g, W, 1, "#FFFFFF");
+  for (let x = 3; x < W; x += 11) rect(x, g + 3 + (x % 4), 3, 1, LOOK.snowShade);
+}
+function drawHouse(b, g, t, n) {
+  const top = g - b.h;
+  rect(b.x, top, b.w, b.h, b.color);
+  rect(b.x + b.w - 3, top, 3, b.h, "rgba(0,0,0,0.18)");
+  // snowy roof
+  const roofH = Math.round(b.w / 2.6);
+  for (let i = 0; i < roofH; i++) {
+    const inset = Math.round(i * (b.w / 2 + 3) / roofH);
+    rect(b.x - 3 + inset, top - 1 - i, b.w + 6 - inset * 2, 1, i < 2 ? LOOK.snowShade : LOOK.snow);
+  }
+  if (b.chimney) { rect(b.x + b.w - 9, top - roofH + 1, 4, 5, "#6B3A2A"); rect(b.x + b.w - 10, top - roofH, 6, 1, LOOK.snow); }
+  // glowing windows and a door with a wreath
+  rect(b.x + 3, top + 4, 5, 5, "#FFD866"); rect(b.x + 5, top + 4, 1, 5, "#8A5A12");
+  if (b.w > 30) { rect(b.x + b.w - 10, top + 4, 5, 5, "#FFD866"); rect(b.x + b.w - 8, top + 4, 1, 5, "#8A5A12"); }
+  const dx = b.x + Math.floor(b.w / 2) - 2;
+  rect(dx, g - 8, 5, 8, "#3D2410");
+  rect(dx + 1, g - 7, 3, 3, "#2F8F3A"); rect(dx + 2, g - 6, 1, 1, "#E8413F");
+  // blinking holiday lights along the roof edge
+  for (let i = 0, x = b.x - 2; x < b.x + b.w + 2; x += 3, i++) {
+    rect(x, top - 1 + (i % 2), 1, 1, LOOK.lightColors[(i + t + n) % LOOK.lightColors.length]);
+  }
+}
+function drawTree(b, g) {
+  const r = seeded(b.seed + 1);
+  const cx = b.x + 6;
+  rect(cx - 1, g - 3, 3, 3, "#5A3A1E");
+  for (let i = 0; i < b.h; i++) {
+    const half = Math.round((i % 7 + 2) * (b.h - i) / b.h * 1.2 + 1);
+    const y = g - 3 - i;
+    rect(cx - half, y, half, 1, "#2F7A2A");
+    rect(cx, y, half + 1, 1, "#1F5A1E");
+    if (i % 7 === 6) rect(cx - half, y, half * 2 + 1, 1, LOOK.snow);   // snow on the branch tips
+  }
+  for (let k = 0; k < 4; k++) {
+    const i = 2 + Math.floor(r() * (b.h - 6));
+    const half = Math.round((i % 7 + 2) * (b.h - i) / b.h * 1.2);
+    rect(cx - half + 1 + Math.floor(r() * Math.max(1, half * 2 - 1)), g - 3 - i, 1, 1, LOOK.lightColors[k]);
+  }
+  const ty = g - 3 - b.h;
+  rect(cx, ty - 2, 1, 3, "#FFD34D"); rect(cx - 1, ty - 1, 3, 1, "#FFD34D");
+}
+function drawLaunchPad(g) {
+  const cx = W / 2;
+  rect(cx - 18, g - 4, 37, 4, "#7C8190");
+  rect(cx - 18, g - 4, 37, 1, "#B4B9C6");
+  // red and white tower
+  for (let y = 0; y < 50; y++) rect(cx - 19, g - 5 - y, 3, 1, Math.floor(y / 4) % 2 ? "#F6F7FA" : "#E8413F");
+  for (let y = 6; y < 50; y += 8) rect(cx - 16, g - 5 - y, 3, 1, "#9AA0AD");
+}
+function drawSnowman(x, g) {
+  disc(x, g - 5, 5, "#FFFFFF"); disc(x, g - 13, 4, "#FFFFFF"); disc(x, g - 19, 3, "#FFFFFF");
+  rect(x - 1, g - 20, 1, 1, "#222"); rect(x + 1, g - 20, 1, 1, "#222");
+  rect(x, g - 19, 3, 1, "#F08A24");
+  rect(x - 3, g - 16, 7, 1, "#E8413F"); rect(x + 2, g - 16, 1, 3, "#E8413F");
+  rect(x - 3, g - 24, 7, 1, "#222"); rect(x - 2, g - 27, 5, 3, "#222");
+}
+
+// A jet with a white trail
+function drawJets() {
+  [{ alt: altOf(150) + 14, dir: 1, speed: 34, off: 0 }, { alt: altOf(150) - 26, dir: -1, speed: 26, off: 200 }].forEach(function (j) {
+    const y = screenY(j.alt);
+    if (y < -10 || y > H + 10) return;
+    const span = W + 160;
+    let x = ((view.time * j.speed + j.off) % span) - 80;
+    if (j.dir < 0) x = W - x;
+    rect(j.dir > 0 ? x - 90 : x + 22, y + 3, 90, 1, "rgba(255,255,255,0.55)");
+    rect(x, y + 2, 22, 3, "#F2F4F8");
+    rect(x, y + 4, 22, 1, "#B8C0CC");
+    for (let k = 4; k < 18; k += 3) rect(x + k, y + 2, 1, 1, "#2C6FC0");
+    const tail = j.dir > 0 ? x : x + 19;
+    rect(tail, y - 2, 3, 4, "#E8413F");
+    rect(x + 8, y + 4, 6, 2, "#B8C0CC");
+  });
+}
+
+// The space station with its blue solar panels
+function drawStation() {
+  const y = screenY(altOf(275) + 6);
+  if (y < -20 || y > H + 20) return;
+  const x = W / 2 + Math.sin(view.time * 0.25) * W * 0.28;
+  rect(x - 24, y, 48, 2, "#C9A54A");
+  [-24, -14, 10, 20].forEach(function (dx) {
+    rect(x + dx - 2, y - 8, 8, 7, "#1D4F96"); rect(x + dx - 2, y + 3, 8, 7, "#1D4F96");
+    rect(x + dx + 1, y - 8, 1, 7, "#6FA8E8"); rect(x + dx + 1, y + 3, 1, 7, "#6FA8E8");
+  });
+  rect(x - 7, y - 2, 14, 6, "#E6E9EF"); rect(x - 7, y + 3, 14, 1, "#AAB1BE");
+  rect(x + 7, y - 1, 5, 4, "#D2D7E0");
+  if (Math.sin(view.time * 4) > 0) rect(x, y - 3, 1, 1, "#FF4D4D");
+}
+function drawSatellites() {
+  [[altOf(230), 0.3, 14], [altOf(315), 0.75, -10]].forEach(function (s) {
+    const y = screenY(s[0]);
+    if (y < -10 || y > H + 10) return;
+    const x = ((W * s[1] + view.time * s[2]) % (W + 40) + W + 40) % (W + 40) - 20;
+    rect(x - 2, y - 2, 5, 5, "#BFC5D0");
+    rect(x - 10, y - 1, 7, 3, "#2C6FC0"); rect(x + 4, y - 1, 7, 3, "#2C6FC0");
+  });
+}
+
+// The Moon at the top of the world
+function drawMoon() {
+  const rad = 70, cx = W / 2;
+  const cy = screenY(LOOK.moonAlt + 34 + rad);
+  if (cy - rad > H || cy + rad < 0) return;
+  ctx.globalAlpha = 0.18; disc(cx, cy, rad + 8, "#FFFBE6"); ctx.globalAlpha = 1;
+  for (let dy = -rad; dy <= rad; dy++) {
+    const dx = Math.floor(Math.sqrt(rad * rad - dy * dy));
+    rect(cx - dx, cy + dy, dx * 2 + 1, 1, "#B9B6AC");
+    const hy = dy + 10, hr = rad - 4;   // lighter part, lit from the top left
+    if (Math.abs(hy) < hr) {
+      const hx = Math.floor(Math.sqrt(hr * hr - hy * hy));
+      const left = Math.max(cx - dx, cx - 10 - hx), right = Math.min(cx + dx, cx - 10 + hx);
+      if (right > left) rect(left, cy + dy, right - left + 1, 1, "#E2DFD5");
+    }
+  }
+  [[-20, -18, 9], [18, 6, 12], [-8, 28, 7], [30, -30, 6], [-38, 10, 5], [6, -40, 4]].forEach(function (c) {
+    disc(cx + c[0], cy + c[1], c[2], "#A9A69C");
+    disc(cx + c[0] + 1, cy + c[1] + 1, c[2] - 2, "#C7C4B9");
+  });
+}
+
+// Dashed lines across the sky at each milestone
+function drawMilestoneLines() {
+  GAME_SPEC.milestones.forEach(function (m) {
+    if (m.points >= GAME_SPEC.moonPoints) return;
+    const y = screenY(altOf(m.points));
+    if (y < 0 || y > H) return;
+    const color = view.shown >= m.points ? "#FFCF4A" : "rgba(255,255,255,0.5)";
+    for (let x = 0; x < W; x += 6) rect(x, y, 3, 1, color);
+  });
+}
+
+function drawRocket() {
+  const boosting = state.score - view.shown > 1;
+  const S = ROCKET_SCALE, tall = ROCKET.length * S;
+  let x = Math.round(W / 2 - 5.5 * S), y = Math.round(H * LOOK.rocketFromTop) - tall;
+  if (view.launched) x += Math.round(Math.sin(view.time * 2.2) * 0.6);
+  if (boosting) { x += Math.round(Math.random() * 2 - 1); }
+  // flame
+  if (view.launched) {
+    const len = boosting ? 18 + Math.floor(Math.random() * 12) : 6 + Math.floor(Math.random() * 5);
+    const mid = x + 5.5 * S;
+    for (let i = 0; i < len; i++) {
+      const fade = 1 - i / len;
+      const half = Math.max(0, Math.round(5 * fade + 0.5));
+      rect(mid - half, y + tall + i, half * 2, 1, "#F07A24");
+      if (i < len - 3) rect(mid - Math.max(1, half - 2), y + tall + i, Math.max(2, half * 2 - 4), 1, "#FFD34D");
+      if (i < len / 2) rect(mid - 1, y + tall + i, 2, 1, "#FFFFFF");
+    }
+  }
+  ROCKET.forEach(function (row, ry) {
+    for (let rx = 0; rx < row.length; rx++) {
+      const c = ROCKET_COLORS[row[rx]];
+      if (c) rect(x + rx * S, y + ry * S, S, S, c);
+    }
+  });
+  // smoke puffs while boosting, steam while waiting on the pad
+  if (boosting) { puff(W / 2, y + tall + 14, ["#FFFFFF", "#E1E6EE", "#C3CAD6"], 30, 30); puff(W / 2, y + tall + 14, ["#FFFFFF", "#E1E6EE"], 30, 30); }
+  if (!view.launched && Math.random() < 0.1) puff(W / 2 + (Math.random() < 0.5 ? -12 : 12), y + tall - 2, ["#FFFFFF", "#E1E6EE"], 6, 12);
+}
+
+// ---- Particles: smoke, sparkles, and fireworks ----
+function puff(x, y, colors, down, spread) {
+  fx.push({ x: x + (Math.random() - 0.5) * 4, y: y, vx: (Math.random() - 0.5) * spread, vy: down * (0.5 + Math.random()),
+    life: 1.1, max: 1.1, size: 2 + Math.floor(Math.random() * 2), color: colors[Math.floor(Math.random() * colors.length)] });
+}
+function burst(x, y, count, colors, speed) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2, s = speed * (0.4 + Math.random() * 0.8);
+    fx.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1.3, max: 1.3, size: Math.random() < 0.3 ? 2 : 1, color: colors[i % colors.length], gravity: 18 });
+  }
+}
+function drawParticles(dt) {
+  fx = fx.filter(function (p) { return p.life > 0; });
+  fx.forEach(function (p) {
+    p.life -= dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.gravity) p.vy += p.gravity * dt;
+    ctx.globalAlpha = clamp01(p.life / p.max);
+    rect(p.x, p.y, p.size, p.size, p.color);
+  });
+  ctx.globalAlpha = 1;
+}
+
+function drawSnowfall(dt) {
+  const a = clamp01(1 - camAlt() / 260);
+  if (a <= 0) return;
+  ctx.globalAlpha = a * 0.9;
+  flakes.forEach(function (f, i) {
+    f.y += f.speed * dt;
+    f.x += Math.sin(view.time + i) * 0.15;
+    if (f.y > H) { f.y = -2; f.x = Math.random() * W; }
+    rect(f.x, f.y, f.size, f.size, "#FFFFFF");
+  });
+  ctx.globalAlpha = 1;
+}
+
+// ---- One frame of the world ----
+function drawWorld(dt) {
+  drawSky();
+  drawStars();
+  drawSun();
+  drawMountains();
+  drawMoon();
+  drawSatellites();
+  drawStation();
+  drawJets();
+  drawClouds();
+  drawMilestoneLines();
+  drawTown();
+  drawRocket();
+  drawParticles(dt);
+  drawSnowfall(dt);
+  if (view.party && Math.random() < dt * 2.2) {   // fireworks after a perfect round
+    burst(W * (0.15 + Math.random() * 0.7), H * (0.12 + Math.random() * 0.3), 46, LOOK.lightColors.concat(["#FFFFFF"]), 60);
+  }
+}
+
+// ---- Milestone names that scroll with the world ----
+function buildLabels() {
+  const box = $("labels");
+  box.innerHTML = "";
+  GAME_SPEC.milestones.forEach(function (m) {
+    const el = document.createElement("div");
+    el.className = "mlabel";
+    const name = document.createElement("b");
+    name.textContent = m.label.toUpperCase() + " · " + m.points;
+    const fact = document.createElement("span");
+    fact.textContent = m.fact.toUpperCase();
+    el.appendChild(name); el.appendChild(fact);
+    el.dataset.points = m.points;
+    box.appendChild(el);
+  });
+}
+function drawLabels() {
+  document.querySelectorAll(".mlabel").forEach(function (el) {
+    const pts = Number(el.dataset.points);
+    let y = screenY(altOf(pts)) * P;
+    if (pts >= GAME_SPEC.moonPoints) y = screenY(LOOK.moonAlt + 34) * P;
+    el.style.top = (y - 8) + "px";
+    el.style.display = (y < 190 || y > window.innerHeight + 40) ? "none" : "block";
+    el.classList.toggle("reached", view.shown >= pts);
+  });
+}
+
+// ---- Scoreboard ----
+function kmAt(points) {
+  const marks = [{ points: 0, km: 0 }].concat(GAME_SPEC.milestones);
+  for (let i = 1; i < marks.length; i++) {
+    if (points <= marks[i].points) {
+      const t = (points - marks[i - 1].points) / (marks[i].points - marks[i - 1].points);
+      return marks[i - 1].km + (marks[i].km - marks[i - 1].km) * t;
+    }
+  }
+  return marks[marks.length - 1].km;
+}
+function formatKm(km) {
+  if (km < 10) return km.toFixed(1) + " KM";
+  return Math.round(km).toLocaleString("en-US") + " KM";
+}
 function drawHud() {
   $("promptNum").textContent = state.index + 1;
   $("promptTotal").textContent = state.round.length;
-  $("score").textContent = state.score;
+  $("score").textContent = Math.round(view.shown);
+  $("altVal").textContent = formatKm(kmAt(view.shown));
+  $("moonFill").style.width = (clamp01(view.shown / GAME_SPEC.moonPoints) * 100) + "%";
   const secs = Math.ceil(state.timeLeft);
   $("timer").textContent = secs;
   $("timer").classList.toggle("low", state.phase === "answering" && secs <= 5);
 }
 
+// ---- Prompt box ----
 function drawPrompt() {
   const p = currentPrompt();
   $("subject").textContent = p.subject;
@@ -768,73 +1277,101 @@ function drawPrompt() {
   $("answerForm").classList.toggle("hidden", state.phase !== "answering");
   $("captain").classList.toggle("hidden", state.phase === "done");
   $("nextBtn").classList.toggle("hidden", state.phase !== "done");
-  $("nextBtn").textContent = isLastPrompt() ? "See how high you got" : "Next prompt";
+  $("nextBtn").firstChild.textContent = isLastPrompt() ? "See how high you got" : "Next prompt";
   if (state.phase !== "done") $("couldHave").textContent = "";
 }
-
 function setFeedback(text, cls, sub) {
-  const fb = $("feedback");
-  fb.textContent = text;
-  fb.className = cls || "";
+  $("feedback").textContent = text;
+  $("feedback").className = cls || "";
   $("feedbackSub").textContent = sub || "";
 }
-
-// Show how the prompt ended and some rare answers.
 function drawPromptResult() {
   const r = state.results[state.results.length - 1];
-  if (r.answer) {
-    const a = r.answer;
-    setFeedback(GAME_SPEC.tierWords[a.tier] + "  “" + a.show + "”  +" + r.points, a.tier, "");
-  } else {
-    setFeedback(GAME_SPEC.messages.timeUp, "miss", "");
+  if (r.answer) setFeedback(GAME_SPEC.tierWords[r.answer.tier] + " “" + r.answer.show + "” +" + r.points, r.answer.tier, "");
+  else setFeedback(GAME_SPEC.messages.timeUp, "miss", "");
+  const ch = $("couldHave");
+  ch.textContent = "";
+  if (r.couldHave.length) {
+    ch.appendChild(document.createTextNode("Rare answers you could have said: "));
+    const b = document.createElement("b");
+    b.textContent = r.couldHave.join(", ");
+    ch.appendChild(b);
   }
-  $("couldHave").textContent = r.couldHave.length ? "Rare answers you could have said: " + r.couldHave.join(", ") : "";
 }
 
-function drawAll() { drawHud(); drawSky(); drawPrompt(); }
+// Big words next to the rocket, plus sparkles
+function celebrate(answer) {
+  const rocketTop = (Math.round(H * LOOK.rocketFromTop) - ROCKET.length * ROCKET_SCALE) * P;
+  const el = document.createElement("div");
+  if (answer) {
+    el.className = "pop " + answer.tier;
+    el.textContent = GAME_SPEC.tierWords[answer.tier] + " +" + GAME_SPEC.points[answer.tier];
+    const colors = { common: ["#FFFFFF", "#DCE3EE"], good: ["#7FD0FF", "#FFFFFF", "#3F8FDB"], rare: ["#FFCF4A", "#FFFFFF", "#FF8AD0", "#7BE06B"] }[answer.tier];
+    const count = { common: 14, good: 30, rare: 70 }[answer.tier];
+    burst(W / 2, Math.round(H * LOOK.rocketFromTop) - 20, count, colors, answer.tier === "rare" ? 70 : 45);
+  } else {
+    el.className = "pop miss";
+    el.textContent = "TIME'S UP!";
+  }
+  el.style.top = (rocketTop - 90) + "px";
+  $("pops").appendChild(el);
+  setTimeout(function () { el.remove(); }, 2000);
+}
 
 function drawEnd() {
-  $("endScore").textContent = state.score + " points";
-  $("endHeight").textContent = state.score >= GAME_SPEC.moonPoints
-    ? GAME_SPEC.messages.perfect
-    : "Your rocket reached: " + heightLabel(state.score);
-  const list = $("endList");
-  list.innerHTML = "";
-  const missed = $("missedList");
-  missed.innerHTML = "";
+  const perfect = state.score >= GAME_SPEC.moonPoints;
+  $("endHeight").textContent = state.score + " POINTS. " + (perfect ? GAME_SPEC.messages.perfect : "YOUR ROCKET REACHED " + heightLabel(state.score).toUpperCase() + "!");
+  view.party = perfect;
+  const list = $("endList"), missed = $("missedList");
+  list.innerHTML = ""; missed.innerHTML = "";
   state.results.forEach(function (r) {
     const li = document.createElement("li");
     li.appendChild(document.createTextNode(r.prompt.text + ": "));
     const tag = document.createElement("span");
     if (r.answer) {
       tag.className = "tag " + r.answer.tier;
-      tag.textContent = r.answer.show + " (" + GAME_SPEC.tierWords[r.answer.tier].replace("!", "").toLowerCase() + ", +" + r.points + ")";
+      tag.textContent = r.answer.show + " (+" + r.points + ")";
     } else {
       tag.className = "tag none";
       tag.textContent = "no answer";
-      const m = document.createElement("li");
-      m.textContent = r.prompt.text + ": try " + r.couldHave.join(", ");
-      missed.appendChild(m);
     }
     li.appendChild(tag);
     list.appendChild(li);
+    if (!r.answer || r.answer.tier !== "rare") {
+      const m = document.createElement("li");
+      m.textContent = r.prompt.text + ": " + r.couldHave.join(", ");
+      missed.appendChild(m);
+    }
   });
   $("missedBox").classList.toggle("hidden", missed.children.length === 0);
 }
 
-// =====================================================================
-// 5. INPUT: buttons and the answer box.
-// =====================================================================
-$("startBtn").addEventListener("click", function () { startRound(); showScreen("play"); });
-$("againBtn").addEventListener("click", function () { startRound(); showScreen("play"); });
+function drawAll() { drawHud(); drawPrompt(); }
 
-$("clockBtn").addEventListener("click", function () {
+// =====================================================================
+// 5. INPUT: buttons, the answer box, and the keyboard.
+// =====================================================================
+function launchRound() {
+  view.party = false;
+  view.launched = false;
+  startRound();
+  view.shown = 0;
+  fx = [];
+  showScreen("play");
+}
+$("startBtn").addEventListener("click", launchRound);
+$("againBtn").addEventListener("click", launchRound);
+
+function pressStartClock() {
+  if (state.phase !== "ready" || state.paused) return;
   startClock();
+  view.launched = true;
   setFeedback("", "", "");
   drawAll();
   $("answerInput").value = "";
   $("answerInput").focus();
-});
+}
+$("clockBtn").addEventListener("click", pressStartClock);
 
 $("answerForm").addEventListener("submit", function (e) {
   e.preventDefault();
@@ -845,76 +1382,102 @@ $("answerForm").addEventListener("submit", function (e) {
     setFeedback(GAME_SPEC.messages.empty, "miss", "");
   } else if (result.kind === "nice") {
     setFeedback(result.msg, "miss", GAME_SPEC.messages.tryAgain);
-    input.value = "";
-    input.focus();
+    input.value = ""; input.focus();
   } else if (result.kind === "unknown") {
     setFeedback(GAME_SPEC.messages.notOnList, "miss", GAME_SPEC.messages.tryAgain);
-    input.value = "";
-    input.focus();
+    input.value = ""; input.focus();
   } else {
     input.blur();
     drawAll();
     drawPromptResult();
+    celebrate(result);
     if (result.fuzzy) $("feedbackSub").textContent = GAME_SPEC.messages.readAs + " “" + result.show + ".”";
   }
 });
 
-$("nextBtn").addEventListener("click", function () {
+function pressNext() {
+  if (state.phase !== "done" || state.paused) return;
   if (isLastPrompt()) { drawEnd(); showScreen("end"); return; }
   nextPrompt();
   setFeedback("", "", "");
   drawAll();
-});
+}
+$("nextBtn").addEventListener("click", pressNext);
 
-$("pauseBtn").addEventListener("click", function () {
-  state.paused = true;
-  $("pauseCover").classList.remove("hidden");
-});
-$("resumeBtn").addEventListener("click", function () {
-  state.paused = false;
+function setPaused(on) {
+  if ($("hud").classList.contains("hidden") || !$("endScreen").classList.contains("hidden")) return;
+  state.paused = on;
   state.lastTick = performance.now();
-  $("pauseCover").classList.add("hidden");
-  if (state.phase === "answering") $("answerInput").focus();
+  $("pauseCover").classList.toggle("hidden", !on);
+  if (!on && state.phase === "answering") $("answerInput").focus();
+}
+$("pauseBtn").addEventListener("click", function () { setPaused(true); });
+$("resumeBtn").addEventListener("click", function () { setPaused(false); });
+
+// Keyboard: Enter starts the clock or goes to the next prompt. Esc pauses.
+document.addEventListener("keydown", function (e) {
+  if (e.repeat) return;
+  if (e.key === "Escape") { setPaused(!state.paused); return; }
+  if (e.key !== "Enter" || e.target === $("answerInput")) return;
+  if (!$("startScreen").classList.contains("hidden")) { e.preventDefault(); launchRound(); return; }
+  if ($("panel").classList.contains("hidden")) return;
+  if (e.target.tagName === "BUTTON") return;   // the button handles its own Enter
+  if (state.phase === "ready") { e.preventDefault(); pressStartClock(); }
+  else if (state.phase === "done") { e.preventDefault(); pressNext(); }
 });
 
-// Stop double-tap zoom on phones.
-document.addEventListener("dblclick", function (e) { e.preventDefault(); }, { passive: false });
+window.addEventListener("resize", resize);
 
 // =====================================================================
-// 6. SCREENS: which screen shows, and the clock loop.
+// 6. SCREENS: which screen shows, the clock, and the animation loop.
 // =====================================================================
 function showScreen(name) {
   $("startScreen").classList.toggle("hidden", name !== "start");
-  $("playScreen").classList.toggle("hidden", name !== "play");
+  $("hud").classList.toggle("hidden", name === "start");
+  $("panel").classList.toggle("hidden", name !== "play");
   $("endScreen").classList.toggle("hidden", name !== "end");
+  $("backLink").classList.toggle("hidden", name !== "start");
+  $("timerBox").classList.toggle("hidden", name === "end");
+  $("pauseCover").classList.add("hidden");
+  $("pauseBtn").classList.toggle("hidden", name !== "play");
   if (name === "play") {
-    $("pauseCover").classList.add("hidden");
     setFeedback("", "", "");
-    buildSky();
     drawAll();
-    startTimerLoop();
-  } else {
-    stopTimerLoop();
   }
 }
 
-function startTimerLoop() {
-  stopTimerLoop();
-  timerId = setInterval(function () {
-    const wasAnswering = state.phase === "answering";
-    tick(performance.now());
-    drawHud();
-    // Time ran out on this tick.
-    if (wasAnswering && state.phase === "done") {
-      $("answerInput").blur();
-      drawAll();
-      drawPromptResult();
-    }
-  }, 100);
-}
-function stopTimerLoop() { if (timerId) clearInterval(timerId); timerId = null; }
+// The clock ticks 10 times a second, even if the window is in the back.
+setInterval(function () {
+  if ($("panel").classList.contains("hidden")) return;
+  const wasAnswering = state.phase === "answering";
+  tick(performance.now());
+  if (wasAnswering && state.phase === "done") {
+    $("answerInput").blur();
+    drawAll();
+    drawPromptResult();
+    celebrate(null);
+  }
+}, 100);
 
+// The animation loop: the rocket glides toward the score.
+function frame(now) {
+  const dt = Math.min(0.05, (now - (view.lastFrame || now)) / 1000);
+  view.lastFrame = now;
+  view.time += dt;
+  const gap = state.score - view.shown;
+  if (gap < 0) view.shown = state.score;
+  else if (gap > 0.05) view.shown += gap * Math.min(1, dt * 1.7) + Math.min(gap, dt * 4);
+  else view.shown = state.score;
+  drawWorld(dt);
+  drawLabels();
+  if (!$("hud").classList.contains("hidden")) drawHud();
+  requestAnimationFrame(frame);
+}
+
+resize();
+buildLabels();
 showScreen("start");
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>

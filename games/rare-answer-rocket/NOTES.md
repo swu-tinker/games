@@ -24,20 +24,21 @@ The host reads a prompt and taps "Start the clock." The room shouts answers, the
 - **More nice-try answers.** I added ones in the same spirit, such as "1" for prime numbers, a sea for "ocean," "circle" for straight-sided shapes, and Norse gods for Greek gods.
 - **Rare answers after each prompt.** The game shows 3 rare answers the room could have said. The end screen lists prompts with no answer.
 - **Typo check.** If the game guesses a typo, it says "We read that as …" so the host can see what counted.
-- **Rocket emoji.** The rocket is a 🚀 emoji for now.
-- **Works on a laptop and a phone.** The arcade usually builds for phones, but this game runs on one laptop on a big screen. It fits both. The host types with the keyboard and presses Enter.
-- **Height labels on the sky.** Each milestone shows as a dashed line with its name and points. It turns solid gold once the rocket passes it.
+- **Made for a laptop on a big screen.** This game is laid out for desktop, not phones. The host types with the keyboard.
+- **Keyboard shortcuts.** Enter launches the game, starts the clock, and goes to the next prompt. Esc pauses and resumes.
+- **Milestones in the sky.** Each milestone is a dashed line with its name, points, and a school fact. It turns gold once the rocket passes it.
 
 ## What I couldn't build
 
 Nothing from the plan was left out.
 
-## Saved for the design pass
+## The design pass (done)
 
-- Retro pixel art style
-- The Press Start 2P blocky font
-- The snowy pixel holiday town with houses and holiday lights
-- A pixel rocket with a flickering flame
-- Stars that appear as the sky gets dark, a sun near the ground, and a real Moon at the top
-- Clouds and a jet passing by
-- A glowing scoreboard box, like Krillion's
+- **Pixel art world.** A full-window pixel picture with a candy-cane rocket, a launch tower, and a flickering flame.
+- **Snowy holiday town.** Houses with snowy roofs, blinking lights, wreaths, decorated trees, a snowman, and falling snow.
+- **The sky darkens as you climb.** Sunny blue at the town, then deep blue, then black space with twinkling stars.
+- **Sights on the way up.** Clouds, Mount Everest rising out of the clouds, jets with white trails, satellites, the Space Station, and the Moon.
+- **Blocky pixel font** (Press Start 2P), built into the game file.
+- **Glowing scoreboard boxes** for altitude, the timer, and the score. The altitude box shows real kilometers and a bar to the Moon.
+- **Big pop-up words** ("RARE! +50") with sparkles. Rare answers get the biggest burst.
+- **Fireworks** after a perfect round.
