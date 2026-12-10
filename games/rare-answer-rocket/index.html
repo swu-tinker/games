@@ -185,6 +185,7 @@
   <div id="feedback"></div>
   <p id="feedbackSub"></p>
   <p id="couldHave"></p>
+  <button id="overrideBtn" class="pixbtn dark hidden">Override: make it rare +50</button>
   <button id="nextBtn" class="pixbtn hidden">Next prompt<small>ENTER</small></button>
 </div>
 
@@ -741,6 +742,7 @@ function beginPrompt() {
   state.phase = "ready";
   state.timeLeft = GAME_SPEC.secondsPerPrompt;
   state.paused = false;
+  state.lastTried = "";   // The last answer the game didn't accept
 }
 
 function startClock() {
@@ -764,6 +766,7 @@ function submitAnswer(text) {
   if (state.phase !== "answering" || state.paused) return null;
   const result = judgeAnswer(currentPrompt(), text);
   if (result.kind === "answer") finishPrompt(result);
+  else if (result.kind === "unknown" || result.kind === "nice") state.lastTried = text.trim();
   return result;
 }
 
@@ -782,6 +785,31 @@ function pickCouldHave(p, answer) {
   const options = p.lists.rare.map(function (a) { return a.show; })
     .filter(function (s) { return !answer || s !== answer.show; });
   return shuffle(options.slice()).slice(0, GAME_SPEC.couldHaveCount);
+}
+
+// OVERRIDE: the host says the answer really is rare, even if the list
+// doesn't know it. Works after a common or good answer, after
+// "not on our list", or after time runs out.
+function canOverride() {
+  if (state.paused) return false;
+  if (state.phase === "answering") return state.lastTried !== "";
+  if (state.phase !== "done") return false;
+  const r = state.results[state.results.length - 1];
+  return !r.answer || r.answer.tier !== "rare";
+}
+function overrideToRare() {
+  if (!canOverride()) return null;
+  const rarePoints = GAME_SPEC.points.rare;
+  if (state.phase === "answering") {
+    finishPrompt({ kind: "answer", tier: "rare", show: state.lastTried, override: true });
+    return state.results[state.results.length - 1];
+  }
+  const r = state.results[state.results.length - 1];
+  const show = r.answer ? r.answer.show : (state.lastTried || "Host override");
+  state.score += rarePoints - r.points;   // only add the extra points
+  r.points = rarePoints;
+  r.answer = { kind: "answer", tier: "rare", show: show, override: true };
+  return r;
 }
 
 function isLastPrompt() { return state.index >= state.round.length - 1; }
@@ -1299,6 +1327,7 @@ function drawPrompt() {
   $("answerForm").classList.toggle("hidden", state.phase !== "answering");
   $("captain").classList.toggle("hidden", state.phase === "done");
   $("nextBtn").classList.toggle("hidden", state.phase !== "done");
+  $("overrideBtn").classList.toggle("hidden", !canOverride());
   $("nextBtn").firstChild.textContent = isLastPrompt() ? "See how high you got" : "Next prompt";
   if (state.phase !== "done") $("couldHave").textContent = "";
 }
@@ -1353,7 +1382,7 @@ function drawEnd() {
     const tag = document.createElement("span");
     if (r.answer) {
       tag.className = "tag " + r.answer.tier;
-      tag.textContent = r.answer.show + " (+" + r.points + ")";
+      tag.textContent = r.answer.show + " (+" + r.points + (r.answer.override && r.answer.show !== "Host override" ? ", override" : "") + ")";
     } else {
       tag.className = "tag none";
       tag.textContent = "no answer";
@@ -1426,9 +1455,11 @@ $("answerForm").addEventListener("submit", function (e) {
     setFeedback(GAME_SPEC.messages.empty, "miss", "");
   } else if (result.kind === "nice") {
     setFeedback(result.msg, "miss", GAME_SPEC.messages.tryAgain);
+    drawPrompt();
     input.value = ""; input.focus();
   } else if (result.kind === "unknown") {
     setFeedback(GAME_SPEC.messages.notOnList, "miss", GAME_SPEC.messages.tryAgain);
+    drawPrompt();
     input.value = ""; input.focus();
   } else {
     input.blur();
@@ -1447,6 +1478,16 @@ function pressNext() {
   drawAll();
 }
 $("nextBtn").addEventListener("click", pressNext);
+
+$("overrideBtn").addEventListener("click", function () {
+  const r = overrideToRare();
+  if (!r) return;
+  $("answerInput").blur();
+  drawAll();
+  drawPromptResult();
+  celebrate(r.answer);
+  $("feedbackSub").textContent = "Host override.";
+});
 
 function setPaused(on) {
   if ($("hud").classList.contains("hidden") || !$("endScreen").classList.contains("hidden")) return;

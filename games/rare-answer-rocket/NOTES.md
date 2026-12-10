@@ -23,6 +23,7 @@ The host reads a prompt and taps "Start the clock." The room shouts answers, the
 - **Start the clock button.** The timer waits until the host taps it, so there's time to read the prompt out loud.
 - **More nice-try answers.** I added ones in the same spirit, such as "1" for prime numbers, a sea for "ocean," "circle" for straight-sided shapes, and Norse gods for Greek gods.
 - **Rare answers after each prompt.** The game shows 3 rare answers the room could have said. The end screen lists prompts with no answer.
+- **Override button.** After a common or good answer, after "not on our list," or after time runs out, the host can click "Override: make it rare +50." The answer counts as rare, and the rocket climbs the rest of the way. The end screen marks these with "override."
 - **Typo check.** If the game guesses a typo, it says "We read that as …" so the host can see what counted.
 - **Made for a laptop on a big screen.** This game is laid out for desktop, not phones. The host types with the keyboard.
 - **Keyboard shortcuts.** Enter opens the round picker, starts the clock, and goes to the next prompt. Keys 1 to 5 pick a round. Esc pauses and resumes. There is no pause button on screen.
