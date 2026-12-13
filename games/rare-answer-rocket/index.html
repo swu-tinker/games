@@ -180,6 +180,7 @@
     <div class="lbl">SCORE</div>
     <div id="score" class="val">0</div>
   </div>
+  <button id="pauseBtn" class="pixbtn" title="Pause (Esc)">Pause</button>
 </div>
 
 <!-- Prompt box -->
@@ -1520,6 +1521,7 @@ function setPaused(on) {
   if (!on && state.phase === "answering") $("answerInput").focus();
 }
 $("resumeBtn").addEventListener("click", function () { setPaused(false); });
+$("pauseBtn").addEventListener("click", function () { this.blur(); setPaused(true); });
 
 // Keyboard: Enter starts the clock or goes to the next prompt. Esc pauses.
 document.addEventListener("keydown", function (e) {
@@ -1548,6 +1550,7 @@ function showScreen(name) {
   $("endScreen").classList.toggle("hidden", name !== "end");
   $("backLink").classList.toggle("hidden", name !== "start" && name !== "rounds");
   $("timerBox").classList.toggle("hidden", name === "end");
+  $("pauseBtn").classList.toggle("hidden", name === "end");
   $("pauseCover").classList.add("hidden");
   if (name === "play") {
     setFeedback("", "", "");
