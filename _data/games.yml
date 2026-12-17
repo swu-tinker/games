@@ -5,6 +5,8 @@
 #   blurb:     a short line under the name (keep it to about 4 words)
 #   tile:      (optional) the tile's background, ideally a color from the game
 #   tile_text: (optional) the text color on that background
+#   hidden:    (optional) set to true to keep the game off the home page.
+#              The game still works at its web address. Delete the line to show it again.
 # A game left out of this list still shows on the home page, with its folder
 # name and a game controller icon. A game with no tile color gets the next
 # color in the home page's pink, cyan, lime, violet rotation.
@@ -37,6 +39,7 @@ rare-answer-rocket:
   title: Rare Answer Rocket
   icon: "🚀"
   blurb: Name rare things
+  hidden: true
   # The deep space blue the sky turns as the rocket climbs.
   tile: "#042C53"
   tile_text: "#f4f6fb"

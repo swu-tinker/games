@@ -175,7 +175,7 @@
         {% assign info = entry[1] %}
         {% assign want = "/games/" | append: folder | append: "/index.html" %}
         {% assign found = game_pages | where: "path", want %}
-        {% if found.size > 0 %}
+        {% if found.size > 0 and info.hidden != true %}
         <li>
           <a href="{{ want | remove: 'index.html' | relative_url }}"{% if info.tile %} style="--tile: {{ info.tile }}; --tile-text: {{ info.tile_text | default: '#ffffff' }};"{% endif %}>
             <span class="icon" aria-hidden="true">{{ info.icon | default: "🎮" }}</span>
